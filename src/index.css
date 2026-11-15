@@ -2,12 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Beausite Classic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://media.brand.dev/fonts/01defc81ced3a37c03569d346f2b57f4d4255c35ac1c673e2b745c5ea6efac4e.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Beausite Classic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('https://media.brand.dev/fonts/21622c16626aab4d4884ec9cff9f36b608175540e7ba3dab70b803385f4717f3.woff2') format('woff2');
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   max-width: 100vw;
   width: 100%;
-  background-color: #0B0E11;
+  background-color: #ffffff;
+  color: #1b1e24;
 }
 
 body {
@@ -15,11 +32,9 @@ body {
   overflow-x: hidden;
   max-width: 100vw;
   width: 100%;
-  background-color: #0B0E11;
-  color: #E6E9EC;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background-color: #ffffff;
+  color: #1b1e24;
+  font-family: 'Beausite Classic', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -28,7 +43,76 @@ body {
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
-  background-color: #0B0E11;
+  background-color: #ffffff;
+}
+
+::selection {
+  background-color: #0229d5;
+  color: #ffffff;
+}
+
+/* Typography styles matching Blue Square X Styleguide with mobile-safe tracking */
+h1, .heading-h1 {
+  font-family: 'Beausite Classic', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  h1, .heading-h1 {
+    letter-spacing: -2px;
+  }
+}
+
+h2, .heading-h2 {
+  font-family: 'Beausite Classic', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 768px) {
+  h2, .heading-h2 {
+    letter-spacing: -1.6px;
+  }
+}
+
+h3, .heading-h3 {
+  font-family: 'Beausite Classic', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  h3, .heading-h3 {
+    letter-spacing: -1.44px;
+  }
+}
+
+h4, .heading-h4 {
+  font-family: 'Beausite Classic', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 768px) {
+  h4, .heading-h4 {
+    letter-spacing: -1.44px;
+  }
+}
+
+p, .body-p {
+  font-family: 'Beausite Classic', Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Blue Square X signature geometric decorative mark */
+.blue-square {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: #0229d5;
+  vertical-align: middle;
 }
 
 /* Prevent any media or embedded elements from expanding viewport */

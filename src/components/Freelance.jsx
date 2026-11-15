@@ -1,29 +1,27 @@
 // eslint-disable-next-line no-unused-vars
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { ImagePlus, ArrowRight, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { ExternalLink, CheckCircle2, ArrowRight } from 'lucide-react';
 import khandelwalDental from '../assets/khandelwal-dental-clinic.png';
 import pizzaWorld from '../assets/pizzaworld.jpg';
 import kitchen21 from '../assets/theKitchen21.jpg';
 import deliciousYard from '../assets/thedeliciousyard.jpg';
 
-// TODO (Ankit): Replace the remaining placeholder entry with your next real
-// delivered client project — business type, the problem the client had,
-// what you built, a screenshot, and a live link if the site is still up.
 const caseStudies = [
   {
-    placeholder: false,
     business: 'The Delicious Yard — Luxury Family Restaurant',
-    category: 'Restaurant & Garden Dining — Local Business Website',
-    problem: 'Needed a luxury, celebration-focused website to stand out from typical restaurant pages — one that captured their lush garden setting and converted birthday/anniversary/kitty-party enquiries into WhatsApp bookings.',
-    built: 'An elegant, motion-rich single-page site with a cinematic parallax hero, garden-themed gallery, categorized menu explorer, and dedicated celebrations showcase — all funneling straight into a WhatsApp reservation flow.',
+    category: 'Restaurant & Garden Dining — Commercial Website',
+    problem:
+      'Needed a luxury, celebration-focused online presence to stand out from typical dining pages — capturing their lush garden setting and converting party enquiries into instant WhatsApp reservations.',
+    built:
+      'A motion-rich single-page application with a cinematic parallax hero, garden-themed gallery, categorized menu explorer, and dedicated celebrations showcase funneling into a WhatsApp reservation flow.',
     features: [
       'Parallax scroll hero with floating garden motifs',
       'Interactive tabbed menu (North Indian, Chinese, Italian, Desserts)',
-      'Celebrations showcase (birthdays, anniversaries, kitty parties)',
-      'Masonry photo gallery with hover reveals',
-      'Guest reviews & Google rating summary',
-      'WhatsApp reservation flow + embedded Google Map',
+      'Celebrations showcase (birthdays, anniversaries, private parties)',
+      'Masonry photo gallery with smooth hover reveals',
+      'Guest reviews & Google rating summary integration',
+      'Instant WhatsApp reservation flow + embedded Google Map',
     ],
     tech: ['React', 'TanStack Router', 'Motion (Framer Motion)', 'Tailwind CSS', 'Vite'],
     status: 'Live & deployed',
@@ -31,30 +29,36 @@ const caseStudies = [
     live: 'https://thedeliciousyardjaipur.netlify.app/',
   },
   {
-    placeholder: false,
     business: 'Khandelwal Dental Clinic and Implant Centre',
-    category: 'Dental Clinic — Local Business Website',
-    problem: 'Needed a professional online presence to build trust with new patients and make it easy to see services, the doctor, and how to get in touch.',
-    built: 'A fast, modern clinic website — services overview, doctor profile, clinic photos, and a clear path to book an appointment or call directly.',
-    features: ['Services overview', 'Doctor profile', 'Clinic photos & results', 'Appointment / contact flow'],
-    tech: ['React', 'Tailwind CSS', 'Vite'],
+    category: 'Healthcare & Dental Clinic — Commercial Website',
+    problem:
+      'Needed a professional online portal to establish patient trust, display clinical procedures and surgeon qualifications, and streamline direct patient enquiries.',
+    built:
+      'A fast, modern clinic web application featuring an interactive services overview, doctor credentials, patient before/after photo showcases, and high-visibility direct appointment flows.',
+    features: [
+      'Clinical procedures & implant services overview',
+      'Chief dental surgeon profile & credentials',
+      'High-resolution clinic infrastructure & results gallery',
+      'Direct one-click phone call & WhatsApp booking flow',
+    ],
+    tech: ['React', 'Tailwind CSS', 'Vite', 'Lucide React'],
     status: 'Live & deployed',
     screenshot: khandelwalDental,
     live: 'https://khandelwalclinic.netlify.app',
   },
   {
-    placeholder: false,
-    business: 'Pizza World — The Unlimited Italian Food Factory',
-    category: 'Restaurant & Buffet — Local Business Website',
-    problem: 'Needed a bold, high-energy website to showcase the unlimited buffet concept, menu, and cafe experience, and turn visitors into table reservations.',
-    built: 'A vibrant, animated single-page site with a cinematic hero, buffet walkthrough, interactive menu & gallery, live offers, and a direct reserve-table flow with map, call, and WhatsApp.',
+    business: 'Pizza World — Unlimited Italian Food Factory',
+    category: 'Restaurant & Buffet — Commercial Website',
+    problem:
+      'Needed a high-energy, vibrant digital storefront to showcase their unlimited buffet concept, interactive pricing, and cafe ambiance to convert local traffic into footfalls.',
+    built:
+      'A dynamic single-page web app with animated scroll reveals, interactive pricing tiers, photo gallery with lightbox, live promotional offers, and direct table reservation actions.',
     features: [
-      'Animated hero & scroll-reveal sections',
-      'Interactive menu grid with pricing',
-      'Buffet "how it works" steps',
-      'Photo gallery with lightbox',
-      'Offers & reviews sections',
-      'Reserve table via call / WhatsApp + embedded map',
+      'Dynamic hero & scroll-reveal promotional sections',
+      'Interactive buffet menu grid with pricing tiers',
+      'Step-by-step buffet concept walkthrough',
+      'Photo gallery with instant image expansion',
+      'Direct table reservation via phone, WhatsApp & Google Map',
     ],
     tech: ['React', 'TanStack Router', 'Tailwind CSS', 'Vite'],
     status: 'Live & deployed',
@@ -62,22 +66,22 @@ const caseStudies = [
     live: 'https://pizzaworldjaipur.netlify.app/',
   },
   {
-    placeholder: false,
-    business: 'The Kitchen 21 — Pure Veg Multi-Cuisine Family Restaurant',
-    category: 'Restaurant & Dining — Local Business Website',
-    problem: 'Needed an elegant and warm digital presence to showcase their decade-long legacy, multi-cuisine pure-veg menu, and inviting ambiance, while driving table reservations directly via WhatsApp.',
-    built: 'A sophisticated, fully responsive single-page application featuring a cinematic hero with floating animations, signature dish showcases, categorized menus, an immersive gallery, and a seamless WhatsApp reservation system.',
+    business: 'The Kitchen 21 — Pure Veg Multi-Cuisine Restaurant',
+    category: 'Restaurant & Dining — Commercial Website',
+    problem:
+      'Needed an elegant digital presence to showcase their decade-long culinary legacy, pure-veg multi-cuisine menu, and family dining ambiance while driving reservations directly to staff.',
+    built:
+      'A sophisticated web application featuring floating entrance animations, signature dish showcases with spice meters, categorized menus, photo gallery, and direct WhatsApp table booking.',
     features: [
-      'Cinematic hero with scroll-reveal & floating animations',
+      'Cinematic hero with scroll reveals and micro-interactions',
       'Signature dishes showcase with dynamic spice-level meters',
-      'Categorized interactive menu grid with pricing',
-      'Photo gallery with lightbox viewing',
-      'Guest reviews, FAQ accordion, and daily offers sections',
-      'Direct WhatsApp table reservation form & embedded Google Map',
+      'Categorized interactive multi-cuisine menu grid',
+      'Curated photo gallery with responsive lightbox viewing',
+      'Direct WhatsApp table reservation form & interactive map',
     ],
     tech: ['React', 'TanStack Router', 'Tailwind CSS', 'Vite', 'Lucide React'],
     status: 'Live & deployed',
-    screenshot: kitchen21, // Make sure to import your screenshot variable to match this
+    screenshot: kitchen21,
     live: 'https://thekitchen21.netlify.app/',
   },
 ];
@@ -87,148 +91,133 @@ export default function Freelance() {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="freelance" className="relative overflow-hidden bg-[#0B0E11] px-4 py-24 sm:px-6">
-      <div className="relative mx-auto max-w-6xl">
+    <section id="freelance" className="relative overflow-hidden border-t border-[#e5e7eb] bg-[#f8f9fa] px-4 py-24 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        {/* Header */}
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="mb-16"
         >
-          <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs text-[#7EE787]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7EE787]" />
-            // for-businesses · top-website-developer
+          <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold tracking-wider text-[#0229d5] uppercase">
+            <span className="h-2 w-2 rounded-[2px] bg-[#0229d5]" />
+            Commercial Work · Top Website Developer
           </div>
-          <h2 className="mt-3 font-['Space_Grotesk'] text-4xl font-semibold text-white sm:text-5xl">
-            Top Website Developer for Modern Businesses
+          <h2 className="mt-3 font-['Beausite_Classic',Arial,sans-serif] text-3xl font-medium tracking-tight text-[#1b1e24] sm:text-4xl lg:text-5xl [letter-spacing:-1.6px]">
+            High-converting websites built for modern businesses.
           </h2>
-          <p className="mt-3 max-w-2xl text-[#8B96A3]">
-            As a top website developer and Java backend engineer, I build fast, high-converting websites and scalable full-stack applications designed to grow your business.
+          <p className="mt-4 max-w-3xl font-['Beausite_Classic',Arial,sans-serif] text-base text-[#5b626f] sm:text-lg">
+            As a top website developer and backend engineer, I build fast, responsive, and conversion-optimized web applications that turn organic visitors into paying customers.
           </p>
         </motion.div>
 
-        <div className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {caseStudies.map((project, index) =>
-            project.placeholder ? (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="flex flex-col rounded-3xl border border-dashed border-[#232A32] p-8"
-              >
-                <div className="mb-6 flex h-40 items-center justify-center rounded-2xl border border-[#232A32] bg-[#0F1317] text-[#8B96A3]">
-                  <ImagePlus className="h-9 w-9" />
-                </div>
-                <span className="mb-2 font-['JetBrains_Mono'] text-xs uppercase tracking-wide text-[#8B96A3]">
-                  case study placeholder
+        {/* 2-Column Grid */}
+        <div className="mb-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+          {caseStudies.map((project, index) => (
+            <motion.div
+              key={project.business}
+              initial={{ opacity: 0, y: 24 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="group flex flex-col overflow-hidden rounded-lg border border-[#e5e7eb] bg-white shadow-sm transition-all duration-300 hover:border-[#0229d5]/40 hover:shadow-sm"
+            >
+              {/* Screenshot header */}
+              <div className="relative h-56 overflow-hidden border-b border-[#e5e7eb] bg-[#f8f9fa]">
+                <img
+                  src={project.screenshot}
+                  alt={`${project.business} website showcase`}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#0229d5]/20 bg-white/95 px-3 py-1 font-['JetBrains_Mono'] text-xs font-semibold text-[#0229d5] shadow-sm backdrop-blur">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  {project.status}
                 </span>
-                <h3 className="mb-3 font-['Space_Grotesk'] text-xl font-semibold text-[#C4CBD2]">
+              </div>
+
+              {/* Body */}
+              <div className="flex flex-1 flex-col p-8">
+                <span className="mb-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#0229d5]">
                   {project.category}
+                </span>
+
+                <h3 className="mb-3 font-['Beausite_Classic',Arial,sans-serif] text-2xl font-semibold text-[#1b1e24] [letter-spacing:-1px]">
+                  {project.business}
                 </h3>
-                <p className="mb-2 text-sm text-[#8B96A3]">
-                  <span className="text-[#6C7784]">Problem: </span>{project.problem}
+
+                <p className="mb-3 text-sm text-[#5b626f]">
+                  <strong className="font-semibold text-[#1b1e24]">The Challenge: </strong>
+                  {project.problem}
                 </p>
-                <p className="mb-4 text-sm text-[#8B96A3]">
-                  <span className="text-[#6C7784]">Built: </span>{project.built}
+
+                <p className="mb-5 text-sm text-[#5b626f]">
+                  <strong className="font-semibold text-[#1b1e24]">What Was Engineered: </strong>
+                  {project.built}
                 </p>
-                <div className="mt-auto flex flex-wrap gap-2">
+
+                <div className="mb-5 border-t border-[#e5e7eb] pt-4">
+                  <span className="mb-2 block font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-wider text-[#1b1e24]">
+                    Engineered Features:
+                  </span>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                    {project.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2 text-xs text-[#5b626f] leading-snug">
+                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#0229d5]" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mb-6 flex flex-wrap gap-1.5">
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="rounded-md border border-[#232A32] px-2.5 py-1 font-['JetBrains_Mono'] text-xs text-[#6C7784]"
+                      className="rounded-md border border-[#e5e7eb] bg-[#f8f9fa] px-2.5 py-0.5 font-['JetBrains_Mono'] text-xs text-[#1b1e24]"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-[#232A32] bg-[#12161B] transition-colors hover:border-[#7EE787]/30"
-              >
-                <div className="relative h-48 overflow-hidden border-b border-[#232A32]">
-                  <img
-                    src={project.screenshot}
-                    alt={`${project.business} website screenshot`}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-md border border-[#7EE787]/30 bg-[#0B0E11]/90 px-3 py-1 font-['JetBrains_Mono'] text-xs text-[#7EE787]">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    {project.status}
-                  </span>
-                </div>
 
-                <div className="flex flex-1 flex-col p-8">
-                  <span className="mb-2 font-['JetBrains_Mono'] text-xs uppercase tracking-wide text-[#7EE787]">
-                    {project.category}
-                  </span>
-                  <h3 className="mb-3 font-['Space_Grotesk'] text-2xl font-semibold text-white">{project.business}</h3>
-                  <p className="mb-3 text-sm text-[#8B96A3]">
-                    <span className="font-semibold text-[#C4CBD2]">Problem: </span>{project.problem}
-                  </p>
-                  <p className="mb-4 text-sm text-[#8B96A3]">
-                    <span className="font-semibold text-[#C4CBD2]">Built: </span>{project.built}
-                  </p>
-
-                  <ul className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
-                    {project.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-xs text-[#C4CBD2] leading-snug">
-                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7EE787]" />
-                        <span className="break-words">{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mb-6 flex flex-wrap gap-2">
-                    {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md border border-[#232A32] bg-[#0F1317] px-2.5 py-1 font-['JetBrains_Mono'] text-xs text-[#C4CBD2]"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#7EE787] px-5 py-3 font-['Space_Grotesk'] text-sm font-semibold text-[#0B0E11] transition-transform hover:scale-[1.02]"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    View Live Site
-                  </a>
-                </div>
-              </motion.div>
-            )
-          )}
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#1b1e24] px-5 py-3 font-['Beausite_Classic',Arial,sans-serif] text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-[#0229d5]"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  View Live Website
+                </a>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
+        {/* Action banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="rounded-3xl border border-[#232A32] bg-[#12161B] p-10 text-center"
+          className="rounded-lg border border-[#e5e7eb] bg-white p-8 sm:p-12 text-center shadow-sm"
         >
-          <h3 className="mb-3 font-['Space_Grotesk'] text-2xl font-semibold text-white sm:text-3xl">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0229d5]/10 text-[#0229d5]">
+            <span className="h-3 w-3 rounded-[2px] bg-[#0229d5]" />
+          </div>
+          <h3 className="mb-3 font-['Beausite_Classic',Arial,sans-serif] text-2xl font-semibold text-[#1b1e24] sm:text-3xl [letter-spacing:-1.2px]">
             Looking for a Top Website Developer or Java Engineer?
           </h3>
-          <p className="mx-auto mb-6 max-w-xl text-[#8B96A3]">
-            Let's build something exceptional for your business — whether you need a high-converting website, an API overhaul, or a scalable full-stack application.
+          <p className="mx-auto mb-8 max-w-2xl font-['Beausite_Classic',Arial,sans-serif] text-base text-[#5b626f]">
+            Whether you need a high-converting commercial website, an API architecture overhaul, or a scalable full-stack application, let's engineer something exceptional for your business.
           </p>
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#7EE787] px-8 py-4 font-['Space_Grotesk'] text-lg font-semibold text-[#0B0E11] transition-transform hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#0229d5] px-8 py-4 font-['Beausite_Classic',Arial,sans-serif] text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-[#0229d5]/20 transition-all duration-300 hover:bg-[#011fa5]"
           >
             Let's Talk About Your Project
-            <ArrowRight className="h-5 w-5" />
+            <ArrowRight className="h-4 w-4" />
           </a>
         </motion.div>
       </div>

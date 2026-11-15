@@ -1,10 +1,11 @@
 import { useState, useRef } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 
 export default function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(126, 231, 135, 0.12)',
+  spotlightColor = 'rgba(2, 41, 213, 0.07)',
   ...props
 }) {
   const divRef = useRef(null);
@@ -26,14 +27,14 @@ export default function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-2xl border border-[#232A32] bg-[#12161B] transition-all duration-300 hover:border-[#7EE787]/40 ${className}`}
+      className={`relative overflow-hidden rounded-lg border border-[#e5e7eb] bg-white transition-all duration-300 hover:border-[#0229d5]/40 hover:shadow-sm ${className}`}
       {...props}
     >
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-500"
         style={{
           opacity,
-          background: `radial-gradient(500px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 70%)`,
+          background: `radial-gradient(450px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 70%)`,
         }}
       />
       <div className="relative z-10">{children}</div>

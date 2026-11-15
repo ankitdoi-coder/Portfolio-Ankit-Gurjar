@@ -1,7 +1,7 @@
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { MessageCircle, Phone, Mail, X, ArrowUp } from 'lucide-react';
+import { MessageCircle, Phone, Mail, ArrowUp } from 'lucide-react';
 
 const actions = [
   {
@@ -10,7 +10,7 @@ const actions = [
     href: 'https://wa.me/919352134907',
   },
   {
-    label: 'Call',
+    label: 'Call Direct',
     icon: Phone,
     href: 'tel:+919352134907',
   },
@@ -38,48 +38,49 @@ export default function FloatingContact() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3 pointer-events-auto">
+    <div className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-50 flex flex-col items-end gap-3 pointer-events-auto">
       {/* Scroll to Top Button */}
       <AnimatePresence>
         {showTopBtn && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.6, y: 10 }}
+            initial={{ opacity: 0, scale: 0.7, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.6, y: 10 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.92 }}
+            exit={{ opacity: 0, scale: 0.7, y: 10 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="grid h-10 w-10 place-items-center rounded-full border border-[#232A32] bg-[#12161B]/90 text-[#8B96A3] shadow-lg backdrop-blur-md transition-colors hover:border-[#7EE787]/50 hover:text-[#7EE787]"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-[#e5e7eb] bg-white text-[#1b1e24] shadow-md transition-colors hover:border-[#0229d5] hover:text-[#0229d5]"
           >
             <ArrowUp className="h-4 w-4" />
           </motion.button>
         )}
       </AnimatePresence>
 
+      {/* Floating Action Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div className="flex flex-col items-end gap-3">
+          <motion.div className="flex flex-col items-end gap-2.5">
             {actions.map((action, index) => (
               <motion.a
                 key={action.label}
                 href={action.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={action.href.startsWith('http') ? '_blank' : undefined}
+                rel={action.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 aria-label={action.label}
-                initial={{ opacity: 0, y: 20, scale: 0.6 }}
+                initial={{ opacity: 0, y: 15, scale: 0.7 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 20, scale: 0.6 }}
+                exit={{ opacity: 0, y: 15, scale: 0.7 }}
                 transition={{ duration: 0.2, delay: index * 0.05 }}
-                whileHover={{ scale: 1.08 }}
+                whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="group relative flex items-center gap-3"
               >
-                <span className="hidden whitespace-nowrap rounded-lg border border-[#232A32] bg-[#12161B] px-3 py-1.5 font-['JetBrains_Mono'] text-xs text-[#8B96A3] shadow-lg sm:block">
+                <span className="hidden whitespace-nowrap rounded-md border border-[#e5e7eb] bg-white px-3 py-1 font-['JetBrains_Mono'] text-xs font-semibold text-[#1b1e24] shadow-md sm:block">
                   {action.label}
                 </span>
-                <div className="rounded-full border border-[#232A32] bg-[#12161B] p-3 sm:p-3.5 shadow-lg shadow-black/30 transition-colors duration-300 group-hover:border-[#7EE787]/40">
-                  <action.icon className="h-5 w-5 text-[#7EE787]" />
+                <div className="rounded-lg border border-[#e5e7eb] bg-white p-3 text-[#1b1e24] shadow-md transition-colors group-hover:border-[#0229d5] group-hover:text-[#0229d5]">
+                  <action.icon className="h-4.5 w-4.5" />
                 </div>
               </motion.a>
             ))}
@@ -87,19 +88,20 @@ export default function FloatingContact() {
         )}
       </AnimatePresence>
 
+      {/* Primary Toggle Button */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? 'Close contact options' : 'Open contact options'}
+        aria-label={isOpen ? 'Close contact channels' : 'Open contact channels'}
         whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.92 }}
-        animate={{ rotate: isOpen ? 45 : 0 }}
-        className="relative rounded-full bg-[#7EE787] p-3.5 sm:p-4 shadow-xl shadow-[#7EE787]/20"
+        whileTap={{ scale: 0.95 }}
+        className="relative grid h-12 w-12 place-items-center rounded-lg bg-[#0229d5] text-white shadow-lg shadow-[#0229d5]/30"
       >
-        {!isOpen && (
-          <span className="absolute inset-0 animate-pulse rounded-full bg-[#7EE787]/50 pointer-events-none" />
-        )}
-        <span className="relative block">
-          {isOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6 text-[#0B0E11]" /> : <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6 text-[#0B0E11]" />}
+        <span
+          className={`font-['JetBrains_Mono'] text-sm font-bold transition-transform duration-300 ${
+            isOpen ? 'rotate-90' : ''
+          }`}
+        >
+          {isOpen ? '✕' : '+'}
         </span>
       </motion.button>
     </div>
