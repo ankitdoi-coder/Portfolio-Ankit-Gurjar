@@ -178,7 +178,7 @@ export default function App(){
             <motion.div style={{y:photoY}} className="relative">
               <div aria-hidden className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-violet-600/40 via-transparent to-fuchsia-500/30 blur-xl" />
               <Tilt className="relative overflow-hidden rounded-[1.8rem] border border-white/15 shadow-2xl shadow-black/70">
-                <img src={ankitPhoto} alt="Ankit Gurjar, Java backend developer" className="aspect-[4/5] w-full object-cover" />
+                <img src={ankitPhoto} alt="Ankit Gurjar, Java backend developer" className="aspect-[4/5] w-full object-cover object-[center_20%]" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-6 pt-16">
                   <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-violet-300">[ Java Backend Developer ]</p>
                   <p className="mt-1 font-display text-2xl font-extrabold text-white">Ankit Kumar Gurjar</p>
@@ -320,7 +320,7 @@ export default function App(){
             <SectionHead eyebrow="About" title="The person behind the code" />
             <motion.div {...fade} className="card-glow overflow-hidden rounded-3xl border border-white/10 bg-[#0a0d13]">
               <div className="relative overflow-hidden">
-                <motion.img src={ankitPhoto} alt="Ankit Kumar Gurjar" loading="lazy" whileHover={{scale:1.04}} transition={{duration:.7,ease:EASE}} className="aspect-[16/10] w-full object-cover object-top"/>
+                <motion.img src={ankitPhoto} alt="Ankit Kumar Gurjar" loading="lazy" whileHover={{scale:1.04}} transition={{duration:.7,ease:EASE}} className="aspect-[4/5] w-full object-cover object-[center_20%]"/>
                 <span className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white backdrop-blur">[ Jaipur, Rajasthan ]</span>
               </div>
               <div className="p-7">
