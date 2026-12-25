@@ -62,12 +62,13 @@ const CONSOLE_TABS = [
     id: 'gk-quiz-studio',
     label: 'GK Quiz Studio AI',
     cmd: 'eas build:inspect --app gk-quiz-studio',
-    status: 'APK READY · v1.0.0',
+    status: 'APK READY · v1.1.0',
     payload: `{
   "app": "GK Quiz Studio (Server AI Agent)",
   "pipeline": "Topic -> 6 LLMs -> 7 TTS -> Skia -> FFmpeg",
-  "themes": 10,
-  "security": "Expo SecureStore + SQLite Encrypted Vault",
+  "themes": 18,
+  "formats": ["9:16 Shorts", "16:9 Long Video"],
+  "security": "Expo SecureStore + Razorpay + SQLite Vault",
   "targets": ["YouTube Shorts", "FB Reels", "IG Reels"],
   "artifact": "Android APK Available for Direct Install"
 }`,

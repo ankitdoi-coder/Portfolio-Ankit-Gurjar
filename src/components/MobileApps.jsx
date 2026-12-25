@@ -108,7 +108,7 @@ export default function MobileApps() {
   const [activeStep, setActiveStep] = useState(PIPELINE_STEPS[0]);
   const [copiedUrl, setCopiedUrl] = useState(null);
 
-  const studioApkUrl = 'https://expo.dev/artifacts/eas/VK4DwhUVCJrwA4poh9yzZePFLQTydC7VlAn73RTkT5Y.apk';
+  const studioApkUrl = 'https://smartstudyplus2.duckdns.org/downloads/gk-quiz-studio-latest.apk';
 
   const handleCopyApk = async (url) => {
     try {
@@ -179,7 +179,7 @@ export default function MobileApps() {
                   <ShieldCheck className="h-3.5 w-3.5" />
                   {tr('Pure Secure & Server-Based', 'पूर्णतः सुरक्षित और सर्वर-आधारित')}
                 </span>
-                <span className="font-mono text-xs text-slate-400">Android App · v1.0.0</span>
+                <span className="font-mono text-xs text-slate-400">Android App · v1.1.0</span>
               </div>
 
               <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
@@ -255,7 +255,7 @@ export default function MobileApps() {
                 <div>
                   <div className="flex items-center gap-2 text-sm font-semibold text-white">
                     <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    {tr('Direct Android APK Ready (EAS Build)', 'डायरेक्ट Android APK डाउनलोड के लिए तैयार')}
+                    {tr('Direct Android APK Ready (v1.1.0 · CI/CD)', 'डायरेक्ट Android APK डाउनलोड के लिए तैयार (v1.1.0)')}
                   </div>
                   <p className="mt-0.5 font-mono text-[11px] text-slate-300">
                     {tr('Register karo, pehle 2 video bilkul FREE — tap to download & install on any Android device', 'रजिस्टर करें, पहले 2 वीडियो बिल्कुल FREE — किसी भी Android फ़ोन में डाउनलोड करने के लिए टैप करें')}
