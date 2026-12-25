@@ -12,8 +12,9 @@ import yardImg from './assets/thedeliciousyard.jpg'
 import kitchenImg from './assets/theKitchen21.jpg'
 import ankitPhoto from './assets/ankitPhoto.js'
 import ankitAvatar from './assets/ankitAvatar.js'
+import gkQuizStudioIcon from './assets/apps/gk-quiz-studio.png'
 
-const APK = 'https://expo.dev/artifacts/eas/VK4DwhUVCJrwA4poh9yzZePFLQTydC7VlAn73RTkT5Y.apk'
+const APK = 'https://smartstudyplus2.duckdns.org/downloads/gk-quiz-studio-latest.apk'
 const WA = 'https://wa.me/919352134907?text=Hi%20Ankit%2C%20I%20saw%20your%20portfolio.%20I%20want%20to%20discuss%20a%20project.'
 const EMAIL = 'ankitdoi82@gmail.com'
 const EASE = [0.16, 1, 0.3, 1]
@@ -193,7 +194,7 @@ export default function App(){
               </div>
             </motion.div>
             <motion.div initial={{opacity:0,x:-30}} animate={{opacity:1,x:0}} transition={{delay:reduce?0:2.1,duration:.7,ease:EASE}} className="absolute bottom-0 left-0 flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#10151f]/95 p-4 shadow-2xl shadow-black/60 backdrop-blur sm:-left-10">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-600/20 text-violet-300"><Sparkles size={21}/></span>
+              <img src={gkQuizStudioIcon} alt="GK Quiz Studio" className="h-11 w-11 shrink-0 rounded-xl object-cover ring-1 ring-white/15" />
               <div><p className="font-display text-sm font-bold text-white">GK Quiz Studio</p><p className="text-xs text-slate-400">AI quiz videos · 2 free to start</p></div>
               <a href={APK} className="btn-shine ml-2 inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-violet-500"><Download size={14}/> App</a>
             </motion.div>
@@ -221,8 +222,8 @@ export default function App(){
           <motion.div {...stagger} className="grid gap-6 lg:grid-cols-2">
             <motion.article variants={item} whileHover={{y:-8}} transition={{duration:.35}} className="card-glow flex flex-col rounded-3xl border border-violet-400/20 bg-gradient-to-b from-violet-500/[0.09] to-[#0a0d13] p-7 sm:p-9">
               <div className="flex items-center justify-between">
-                <motion.span whileHover={{rotate:-8,scale:1.08}} className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-white shadow-lg shadow-violet-600/40"><Sparkles size={23}/></motion.span>
-                <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-1 text-xs font-semibold text-violet-300">Android app · Live</span>
+                <motion.img whileHover={{rotate:-6,scale:1.08}} src={gkQuizStudioIcon} alt="GK Quiz Studio" className="h-12 w-12 rounded-2xl object-cover shadow-lg shadow-violet-600/40 ring-1 ring-white/15" />
+                <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-1 text-xs font-semibold text-violet-300">Android app · v1.1.0</span>
               </div>
               <h3 className="mt-6 font-display text-2xl font-bold text-white sm:text-3xl">GK Quiz Studio</h3>
               <p className="mt-3 leading-relaxed text-slate-400">An AI studio for GK quiz creators. Type a topic and get a complete Hindi quiz video — questions, voice, design and autopilot upload — in minutes instead of hours of editing.</p>

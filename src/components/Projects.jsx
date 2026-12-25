@@ -114,7 +114,7 @@ const projects = [
       'Credit-based plans with 2 free video generations on registration; live product with real registered users',
     ],
     tech: ['React Native', 'Expo', 'AI / Gemini API', 'TTS', 'FFmpeg', 'Autopilot Posting'],
-    demo: 'https://expo.dev/artifacts/eas/VK4DwhUVCJrwA4poh9yzZePFLQTydC7VlAn73RTkT5Y.apk',
+    demo: 'https://smartstudyplus2.duckdns.org/downloads/gk-quiz-studio-latest.apk',
     demoType: 'download',
     screenshots: [
       { label: 'AI Quiz Generation', desc: 'Topic se Hindi GK sawal automatic generate hote hain.' },
