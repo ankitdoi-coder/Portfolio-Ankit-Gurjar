@@ -105,6 +105,24 @@ const featuredProject = {
 
 const projects = [
   {
+    category: 'ai',
+    title: 'GK Quiz Studio — AI Quiz Video Maker',
+    tagline: 'Android SaaS for GK creators: topic likho, Hindi quiz video automatic ready',
+    highlights: [
+      'AI generates Hindi/Hinglish GK quiz questions from any topic, with voice narration, designed vertical video and autopilot upload to YouTube/Facebook/Instagram',
+      'Built for faceless GK creators (SSC, Railway, UPSC) — manual editing ke ghante bachakar roz consistent uploads',
+      'Credit-based plans with 2 free video generations on registration; live product with real registered users',
+    ],
+    tech: ['React Native', 'Expo', 'AI / Gemini API', 'TTS', 'FFmpeg', 'Autopilot Posting'],
+    demo: 'https://expo.dev/artifacts/eas/VK4DwhUVCJrwA4poh9yzZePFLQTydC7VlAn73RTkT5Y.apk',
+    demoType: 'download',
+    screenshots: [
+      { label: 'AI Quiz Generation', desc: 'Topic se Hindi GK sawal automatic generate hote hain.' },
+      { label: 'Voice + Video Render', desc: 'Voice, design aur vertical MP4 ek hi flow me ready.' },
+      { label: 'Autopilot Upload', desc: 'Video seedha channel par post — bina manual upload ke.' },
+    ],
+  },
+  {
     category: 'backend',
     title: 'High-Throughput API Gateway & Guardrail System',
     tagline: 'Distributed Spring Boot microservice with atomic Redis locks & bot defense',
@@ -201,6 +219,7 @@ function TechTags({ tech }) {
 function ProjectLinks({ github, demo, demoType }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
+      {github && (
       <a
         href={github}
         target="_blank"
@@ -211,6 +230,7 @@ function ProjectLinks({ github, demo, demoType }) {
         <Github className="h-4 w-4" />
         Source Code
       </a>
+      )}
       <a
         href={demo}
         target="_blank"
@@ -219,7 +239,7 @@ function ProjectLinks({ github, demo, demoType }) {
         className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand"
       >
         {demoType === 'video' ? <PlayCircle className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
-        {demoType === 'video' ? 'Watch Demo Video' : 'Open Live Demo'}
+        {demoType === 'video' ? 'Watch Demo Video' : demoType === 'download' ? 'Download APK — 2 Videos Free' : 'Open Live Demo'}
       </a>
     </div>
   );
@@ -346,7 +366,8 @@ function ScreenshotGallery({ screenshots }) {
 }
 
 const projectTabs = [
-  { id: 'all', label: 'All Systems (5)' },
+  { id: 'all', label: 'All Systems (6)' },
+  { id: 'ai', label: 'AI Product · GK Quiz Studio' },
   { id: 'healthcare', label: 'Healthcare Flagship' },
   { id: 'backend', label: 'Java / Spring Boot' },
   { id: 'fullstack', label: 'Full-Stack & Angular' },

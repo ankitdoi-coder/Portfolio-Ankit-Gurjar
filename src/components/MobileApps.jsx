@@ -258,7 +258,7 @@ export default function MobileApps() {
                     {tr('Direct Android APK Ready (EAS Build)', 'डायरेक्ट Android APK डाउनलोड के लिए तैयार')}
                   </div>
                   <p className="mt-0.5 font-mono text-[11px] text-slate-300">
-                    {tr('Tap to download & install directly on any Android device', 'किसी भी Android फ़ोन में डाउनलोड और इंस्टॉल करने के लिए टैप करें')}
+                    {tr('Register karo, pehle 2 video bilkul FREE — tap to download & install on any Android device', 'रजिस्टर करें, पहले 2 वीडियो बिल्कुल FREE — किसी भी Android फ़ोन में डाउनलोड करने के लिए टैप करें')}
                   </p>
                 </div>
 
