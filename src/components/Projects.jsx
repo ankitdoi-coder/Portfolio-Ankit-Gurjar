@@ -57,11 +57,11 @@ const featuredProject = {
   title: 'Smart Healthcare Appointment & Records Platform',
   tagline: 'Enterprise multi-role clinical platform — 45+ REST APIs · 9 Domain Modules · 420+ Sole-Engineer Commits',
   highlights: [
-    '45+ REST APIs architected across 9 domain modules, packaged by business feature so modules deploy independently',
-    'Stateless JWT authentication with RBAC across 3 roles, Google OAuth2 login, and Redis-backed token blacklisting for true server-side logout',
+    '45+ REST APIs architected across 9 domain modules for Admin, Doctor, and Patient roles as sole engineer, documented with Swagger/OpenAPI',
+    'Stateless JWT authentication with RBAC, Google OAuth2, Email OTP, and Redis token blacklisting for true server-side logout',
     'Razorpay payment gateway integration with server-side HMAC-SHA256 signature verification across the entire checkout order lifecycle',
-    'Billing & revenue module with comprehensive payment audit trails, real-time analytics, and server-side pagination across 8 list endpoints',
-    'Modern React 19 + Redux Toolkit frontend with 3 dedicated role dashboards, fully documented via Swagger/OpenAPI',
+    'Migrated a modular monolith into microservices (appointment, patient, billing) with Eureka and API Gateway, and verified Resilience4j circuit-breaker fallback by stopping a service',
+    'Modern React 19 + Redux Toolkit frontend with 3 dedicated role dashboards and server-side pagination across 8 list endpoints',
     'LLM-powered assistant layer (OpenAI API integration) for natural-language patient symptom triage and automated routing',
   ],
   modules: [

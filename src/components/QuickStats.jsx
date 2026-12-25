@@ -3,10 +3,10 @@ import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 
 const stats = [
-  { value: 45, suffix: '+', label: 'Production REST APIs', detail: 'Spring Boot 3 · OpenAPI 3' },
-  { value: 420, suffix: '+', label: 'Healthcare System Commits', detail: 'Sole backend & frontend architect' },
-  { value: 200, suffix: '+ RPS', label: 'Atomic Redis Concurrency', detail: 'INCR locks · zero race conditions' },
-  { value: 7, suffix: ' Apps', label: 'Live Web & Mobile Products', detail: '3 Android APKs + 4 Client Sites' },
+  { value: 55, suffix: '%', label: 'Order Latency Reduced', detail: '1.9s → 0.85s over 20+ mainnet trades' },
+  { value: 374, suffix: '', label: 'Automated Tests Shipped', detail: '81–94% JaCoCo · GitHub Actions CI/CD' },
+  { value: 268, suffix: '/268', label: 'Live Stop-Loss Confirmed', detail: 'HikariCP pool timeouts cut 531 → 0' },
+  { value: 45, suffix: '+', label: 'Healthcare REST APIs', detail: '+ 3 Android APKs & 4 Client Sites' },
 ];
 
 function AnimatedNumber({ value, suffix, isInView }) {

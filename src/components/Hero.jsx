@@ -31,17 +31,16 @@ const STACK = [
 const CONSOLE_TABS = [
   {
     id: 'trading',
-    label: 'Trading Engine',
-    cmd: 'ws://navrasa-trading/stomp/market-ticks',
-    status: 'STREAMING · <50ms',
+    label: 'Copy-Trading Engine',
+    cmd: 'curl -s https://navrasa.internal/actuator/metrics/copy-trading',
+    status: 'LIVE · 55% FASTER',
     payload: `{
-  "service": "realtime-trading-core",
-  "company": "Navrasa IT Solutions",
-  "protocol": "Spring WebSocket (STOMP)",
-  "eventBus": "ApplicationEventPublisher -> @EventListener",
-  "concurrency": "Thread-safe order book + heartbeat",
-  "resilience": "Zero broker overhead, auto-reconnect",
-  "status": "LIVE_IN_PRODUCTION"
+  "role": "Sole Backend Developer @ Navrasa IT Solutions",
+  "stack": ["Java 17", "Spring Boot 3.3", "PostgreSQL", "Web3j", "FastAPI AI"],
+  "orderLatency": "1.9s -> 0.85s (-55% over 20+ mainnet trades)",
+  "loadTest5Min": "HikariCP timeouts 531 -> 0 | pending threads 106 -> 0",
+  "stopLoss": "100% automated confirmation (268/268 placements)",
+  "testsAndCi": "374 tests (81-94% JaCoCo) | 60+ Flyway migrations"
 }`,
   },
   {
@@ -52,11 +51,10 @@ const CONSOLE_TABS = [
     payload: `{
   "system": "Smart Healthcare & Records Platform",
   "ownership": "420+ commits (Sole Architect & Engineer)",
-  "modules": 9,
+  "modules": "9 Modules | Eureka + API Gateway + Resilience4j",
   "endpoints": "45+ REST APIs (Swagger / OpenAPI 3)",
-  "auth": ["JWT Stateless", "Google OAuth2", "Redis Blacklist"],
-  "billing": "Razorpay HMAC-SHA256 Verified",
-  "roles": ["ADMIN", "DOCTOR", "PATIENT"]
+  "auth": ["JWT + RBAC", "Google OAuth2", "Email OTP", "Redis Blacklist"],
+  "billing": "Razorpay HMAC-SHA256 Verified"
 }`,
   },
   {
@@ -204,18 +202,20 @@ export default function Hero() {
             </motion.div>
 
             {/* Direct Recruiter Links */}
-            <motion.div {...fadeUp(0.4)} className="mt-7 flex flex-wrap items-center gap-3">
+            <motion.div {...fadeUp(0.4)} className="mt-7 flex flex-wrap items-center gap-2.5">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                 Profiles:
               </span>
               {[
-                { icon: Github, href: 'https://github.com/ankitdoi-coder', label: 'GitHub', text: 'ankitdoi-coder' },
+                { icon: Github, href: 'https://github.com/ankitdoi-coder', label: 'GitHub', text: 'GitHub' },
                 {
                   icon: Linkedin,
                   href: 'https://www.linkedin.com/in/ankit-kumar-gurjar/',
                   label: 'LinkedIn',
                   text: 'LinkedIn',
                 },
+                { icon: Cpu, href: 'https://leetcode.com/u/ANKITDOI0', label: 'LeetCode', text: 'LeetCode' },
+                { icon: ShieldCheck, href: 'https://www.hackerrank.com/profile/ankitdoi82', label: 'HackerRank', text: 'HackerRank 5★' },
                 { icon: Mail, href: 'mailto:ankitdoi82@gmail.com', label: 'Email', text: 'ankitdoi82@gmail.com' },
               ].map((item) => (
                 <a
@@ -224,7 +224,7 @@ export default function Hero() {
                   target={item.href.startsWith('http') ? '_blank' : undefined}
                   rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={item.label}
-                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-ink-secondary shadow-sm transition-all duration-200 hover:border-brand/40 hover:text-brand"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-ink-secondary shadow-sm transition-all duration-200 hover:border-brand/40 hover:text-brand"
                 >
                   <item.icon className="h-3.5 w-3.5" />
                   <span>{item.text}</span>
@@ -331,26 +331,26 @@ export default function Hero() {
               <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
                 <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
                   <Activity className="h-3 w-3 text-brand" />
-                  Commits
+                  Latency Cut
                 </div>
-                <div className="mt-1 font-display text-lg font-bold text-ink tabular-nums sm:text-xl">480+</div>
-                <div className="font-mono text-[10px] text-ink-muted">sole architect</div>
+                <div className="mt-1 font-display text-lg font-bold text-ink tabular-nums sm:text-xl">-55%</div>
+                <div className="font-mono text-[10px] text-ink-muted">1.9s → 0.85s</div>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
                 <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
                   <Cpu className="h-3 w-3 text-brand" />
-                  REST APIs
+                  Tests &amp; CI
                 </div>
-                <div className="mt-1 font-display text-lg font-bold text-ink tabular-nums sm:text-xl">45+</div>
-                <div className="font-mono text-[10px] text-ink-muted">Spring Boot 3</div>
+                <div className="mt-1 font-display text-lg font-bold text-ink tabular-nums sm:text-xl">374</div>
+                <div className="font-mono text-[10px] text-ink-muted">81-94% JaCoCo</div>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
                 <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
                   <ShieldCheck className="h-3 w-3 text-emerald-600" />
                   Shipped
                 </div>
-                <div className="mt-1 font-display text-lg font-bold text-brand tabular-nums sm:text-xl">3 APKs</div>
-                <div className="font-mono text-[10px] text-ink-muted">+ 4 client sites</div>
+                <div className="mt-1 font-display text-lg font-bold text-brand tabular-nums sm:text-xl">45+ APIs</div>
+                <div className="font-mono text-[10px] text-ink-muted">+ 3 Android APKs</div>
               </div>
             </div>
           </motion.div>
