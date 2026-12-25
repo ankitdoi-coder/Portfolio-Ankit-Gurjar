@@ -102,7 +102,7 @@ export default function MobileApps() {
   const [activeStep, setActiveStep] = useState(PIPELINE_STEPS[0]);
   const [copiedUrl, setCopiedUrl] = useState(null);
 
-  const examiqApkUrl = 'https://expo.dev/artifacts/eas/VK4DwhUVCJrwA4poh9yzZePFLQTydC7VlAn73RTkT5Y.apk';
+  const studioApkUrl = 'https://expo.dev/artifacts/eas/VK4DwhUVCJrwA4poh9yzZePFLQTydC7VlAn73RTkT5Y.apk';
 
   const handleCopyApk = async (url) => {
     try {
@@ -152,7 +152,7 @@ export default function MobileApps() {
           </p>
         </motion.div>
 
-        {/* #1 PRIORITY FLAGSHIP: ExamIQ GK Quiz Studio */}
+        {/* #1 PRIORITY FLAGSHIP: GK Quiz Studio */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -171,11 +171,11 @@ export default function MobileApps() {
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Pure Secure &amp; Server-Based
                 </span>
-                <span className="font-mono text-xs text-slate-400">com.examiq.studio · v1.0.0</span>
+                <span className="font-mono text-xs text-slate-400">Android App · v1.0.0</span>
               </div>
 
               <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                ExamIQ GK Quiz Studio
+                GK Quiz Studio
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
                 An autonomous, server-backed AI Agent mobile studio that turns any competitive-exam topic into a
@@ -255,10 +255,10 @@ export default function MobileApps() {
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
-                    href={examiqApkUrl}
+                    href={studioApkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    download="ExamIQ-GK-Quiz-Studio.apk"
+                    download="GK-Quiz-Studio.apk"
                     className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-600 sm:flex-initial"
                   >
                     <Download className="h-4 w-4" />
@@ -266,11 +266,11 @@ export default function MobileApps() {
                   </a>
 
                   <button
-                    onClick={() => handleCopyApk(examiqApkUrl)}
+                    onClick={() => handleCopyApk(studioApkUrl)}
                     title="Copy APK link"
                     className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-3 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:bg-white/10"
                   >
-                    {copiedUrl === examiqApkUrl ? (
+                    {copiedUrl === studioApkUrl ? (
                       <>
                         <Check className="h-4 w-4 text-emerald-400" />
                         <span className="text-emerald-400">Copied</span>

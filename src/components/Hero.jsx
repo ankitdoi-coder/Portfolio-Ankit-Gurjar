@@ -58,12 +58,12 @@ const CONSOLE_TABS = [
 }`,
   },
   {
-    id: 'examiq',
+    id: 'gk-quiz-studio',
     label: 'GK Quiz Studio AI',
-    cmd: 'eas build:inspect --app com.examiq.studio',
+    cmd: 'eas build:inspect --app gk-quiz-studio',
     status: 'APK READY · v1.0.0',
     payload: `{
-  "app": "ExamIQ GK Quiz Studio (Server AI Agent)",
+  "app": "GK Quiz Studio (Server AI Agent)",
   "pipeline": "Topic -> 6 LLMs -> 7 TTS -> Skia -> FFmpeg",
   "themes": 10,
   "security": "Expo SecureStore + SQLite Encrypted Vault",
