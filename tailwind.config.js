@@ -6,40 +6,34 @@ export default {
   ],
   theme: {
     extend: {
-      colors: {
-        brand: {
-          blue: '#0229d5',
-          dark: '#1b1e24',
-          muted: '#5b626f',
-          subtle: '#8f96a3',
-          border: '#e5e7eb',
-          light: '#f8f9fa',
-          surface: '#ffffff',
-          charcoal: '#111317',
-        },
-      },
       fontFamily: {
-        beausite: ['"Beausite Classic"', 'Arial', 'sans-serif'],
-        sans: ['"Beausite Classic"', 'Arial', 'sans-serif'],
+        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
-      letterSpacing: {
-        'h1': '-2px',
-        'h2': '-1.6px',
-        'h3': '-1.44px',
-        'h4': '-1.44px',
+      colors: {
+        brand: {
+          DEFAULT: '#0229d5',
+          hover: '#011fa8',
+          soft: '#eef2ff',
+        },
+        ink: {
+          DEFAULT: '#0f172a',
+          secondary: '#475569',
+          muted: '#64748b',
+        },
+        surface: {
+          DEFAULT: '#ffffff',
+          subtle: '#f8fafc',
+          muted: '#f1f5f9',
+        },
       },
       boxShadow: {
-        'bs-sm': 'rgba(0, 0, 0, 0.2) 2px 2px 3px 0px',
-        'bs-md': 'rgba(2, 41, 213, 0.08) 0px 8px 24px 0px',
-        'bs-lg': 'rgba(27, 30, 36, 0.08) 0px 16px 32px 0px',
-        'blue-glow': '0 0 25px rgba(2, 41, 213, 0.25)',
-      },
-      borderRadius: {
-        'card': '8px',
-        'button': '8px',
+        'card': '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03)',
+        'card-hover': '0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px rgba(2, 41, 213, 0.08)',
+        'elevated': '0 20px 40px -12px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05)',
       },
     },
   },
   plugins: [],
-}
+};

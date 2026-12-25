@@ -1,12 +1,10 @@
-import { useState, useRef } from 'react';
-// eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
 
 export default function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(2, 41, 213, 0.07)',
-  ...props
+  spotlightColor = 'rgba(2, 41, 213, 0.06)',
+  dark = false,
 }) {
   const divRef = useRef(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -18,26 +16,26 @@ export default function SpotlightCard({
     setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
-  const handleMouseEnter = () => setOpacity(1);
-  const handleMouseLeave = () => setOpacity(0);
-
   return (
-    <motion.div
+    <div
       ref={divRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-lg border border-[#e5e7eb] bg-white transition-all duration-300 hover:border-[#0229d5]/40 hover:shadow-sm ${className}`}
-      {...props}
+      onMouseEnter={() => setOpacity(1)}
+      onMouseLeave={() => setOpacity(0)}
+      className={`relative overflow-hidden rounded-xl border transition-all duration-300 ${
+        dark
+          ? 'border-white/10 bg-[#0b0f19] text-white hover:border-white/20'
+          : 'border-slate-200/80 bg-white text-ink shadow-card hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card-hover'
+      } ${className}`}
     >
       <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-500"
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity,
-          background: `radial-gradient(450px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 70%)`,
+          background: `radial-gradient(520px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 45%)`,
         }}
       />
-      <div className="relative z-10">{children}</div>
-    </motion.div>
+      <div className="relative z-10 h-full">{children}</div>
+    </div>
   );
 }

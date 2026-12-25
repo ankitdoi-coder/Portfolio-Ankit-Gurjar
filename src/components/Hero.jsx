@@ -1,127 +1,194 @@
 // eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { Github, Linkedin, Mail, ArrowRight, Download, Copy, Check, Terminal } from 'lucide-react';
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ArrowRight,
+  Download,
+  Copy,
+  Check,
+  Terminal,
+  Smartphone,
+  ShieldCheck,
+  Activity,
+  Cpu,
+} from 'lucide-react';
 import pfp from '../assets/pfp.png';
 
-const STACK = ['Java 17', 'Spring Boot 3', 'WebSockets', 'Spring Events', 'PostgreSQL', 'Redis', 'REST APIs', 'React 19'];
+const STACK = [
+  'Java 17',
+  'Spring Boot 3',
+  'WebSockets (STOMP)',
+  'Spring Security / JWT',
+  'Redis Locks',
+  'PostgreSQL & MySQL',
+  'React 19',
+  'Expo / React Native',
+];
+
+const CONSOLE_TABS = [
+  {
+    id: 'trading',
+    label: 'Trading Engine',
+    cmd: 'ws://navrasa-trading/stomp/market-ticks',
+    status: 'STREAMING · <50ms',
+    payload: `{
+  "service": "realtime-trading-core",
+  "company": "Navrasa IT Solutions",
+  "protocol": "Spring WebSocket (STOMP)",
+  "eventBus": "ApplicationEventPublisher -> @EventListener",
+  "concurrency": "Thread-safe order book + heartbeat",
+  "resilience": "Zero broker overhead, auto-reconnect",
+  "status": "LIVE_IN_PRODUCTION"
+}`,
+  },
+  {
+    id: 'healthcare',
+    label: 'Healthcare Core',
+    cmd: 'GET /api/v1/healthcare/actuator/metrics',
+    status: '200 OK · 45+ APIs',
+    payload: `{
+  "system": "Smart Healthcare & Records Platform",
+  "ownership": "420+ commits (Sole Architect & Engineer)",
+  "modules": 9,
+  "endpoints": "45+ REST APIs (Swagger / OpenAPI 3)",
+  "auth": ["JWT Stateless", "Google OAuth2", "Redis Blacklist"],
+  "billing": "Razorpay HMAC-SHA256 Verified",
+  "roles": ["ADMIN", "DOCTOR", "PATIENT"]
+}`,
+  },
+  {
+    id: 'examiq',
+    label: 'GK Quiz Studio AI',
+    cmd: 'eas build:inspect --app com.examiq.studio',
+    status: 'APK READY · v1.0.0',
+    payload: `{
+  "app": "ExamIQ GK Quiz Studio (Server AI Agent)",
+  "pipeline": "Topic -> 6 LLMs -> 7 TTS -> Skia -> FFmpeg",
+  "themes": 10,
+  "security": "Expo SecureStore + SQLite Encrypted Vault",
+  "targets": ["YouTube Shorts", "FB Reels", "IG Reels"],
+  "artifact": "Android APK Available for Direct Install"
+}`,
+  },
+];
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  transition: { delay, duration: 0.55, ease: [0.16, 1, 0.3, 1] },
 });
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
+  const [activeConsole, setActiveConsole] = useState('trading');
+
+  const currentTab = CONSOLE_TABS.find((t) => t.id === activeConsole) || CONSOLE_TABS[0];
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText('curl -s https://api.ankit.dev/profile | jq');
+      await navigator.clipboard.writeText(currentTab.cmd);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Graceful fallback for non-secure contexts
       const textarea = document.createElement('textarea');
-      textarea.value = 'curl -s https://api.ankit.dev/profile | jq';
+      textarea.value = currentTab.cmd;
       document.body.appendChild(textarea);
       textarea.select();
       document.execCommand('copy');
       document.body.removeChild(textarea);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1800);
     }
   };
 
   return (
-    <section id="home" className="relative overflow-hidden bg-white px-4 pt-32 pb-20 text-[#1b1e24] sm:px-6 lg:px-8">
-      {/* Blue Square X subtle structural background grid */}
+    <section
+      id="home"
+      className="relative overflow-hidden bg-white px-4 pt-24 pb-16 text-ink sm:px-6 sm:pt-32 sm:pb-20 lg:px-8"
+    >
+      {/* Subtle architectural grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage:
-            'linear-gradient(#1b1e24 1px, transparent 1px), linear-gradient(90deg, #1b1e24 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
+            'linear-gradient(#0f172a 1px, transparent 1px), linear-gradient(90deg, #0f172a 1px, transparent 1px)',
+          backgroundSize: '44px 44px',
         }}
       />
 
-      {/* Subtle royal blue glow backdrop */}
-      <div className="pointer-events-none absolute -top-40 right-1/4 h-96 w-96 rounded-full bg-[#0229d5]/8 blur-[120px]" />
-      <div className="pointer-events-none absolute top-1/2 left-10 h-72 w-72 rounded-full bg-[#0229d5]/5 blur-[100px]" />
+      {/* Soft cobalt ambient glow */}
+      <div className="pointer-events-none absolute -top-36 right-1/4 h-96 w-96 rounded-full bg-brand/[0.06] blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          {/* LEFT: Core Pitch & Typography */}
+        <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+          {/* LEFT: Recruiter-First Value Proposition */}
           <div>
-            <motion.div {...fadeUp(0)} className="mb-6 flex flex-wrap items-center gap-3">
-              <div className="h-8 w-8 overflow-hidden rounded-md border border-[#e5e7eb] bg-[#f8f9fa] shadow-sm">
+            <motion.div {...fadeUp(0)} className="mb-5 flex flex-wrap items-center gap-2.5">
+              <div className="h-9 w-9 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
                 <img src={pfp} alt="Ankit Gurjar" className="h-full w-full object-cover" />
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#0229d5]/20 bg-[#0229d5]/5 px-3.5 py-1.5 font-['JetBrains_Mono'] text-xs font-medium text-[#0229d5]">
-                <span className="h-2 w-2 rounded-[2px] bg-[#0229d5]" />
-                Building Real-Time Trading @ Navrasa IT Solutions
-              </span>
-
-              <span className="hidden items-center gap-1.5 font-['JetBrains_Mono'] text-xs text-[#5b626f] sm:inline-flex">
-                <span>$</span> whoami // Ankit Gurjar
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-emerald-800">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+                </span>
+                Backend Engineer @ Navrasa IT Solutions
               </span>
             </motion.div>
 
-            {/* Immersive Experiences. Lasting Impressions. -> Immersive Systems. Lasting Engineering. */}
             <motion.h1
-              {...fadeUp(0.1)}
-              className="font-['Beausite_Classic',Arial,sans-serif] text-4xl font-medium tracking-tight text-[#1b1e24] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1] [letter-spacing:-2px]"
+              {...fadeUp(0.08)}
+              className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
             >
-              Immersive Systems.
-              <span className="block text-[#0229d5]">Lasting Engineering.</span>
+              Java &amp; Spring Boot{' '}
+              <span className="text-brand">Backend Engineer.</span>
+              <span className="mt-1 block text-2xl font-semibold text-ink-secondary sm:text-3xl lg:text-[2.15rem]">
+                Full-Stack Systems &amp; AI Mobile Products.
+              </span>
             </motion.h1>
 
             <motion.p
-              {...fadeUp(0.2)}
-              className="mt-6 max-w-2xl font-['Beausite_Classic',Arial,sans-serif] text-base leading-relaxed text-[#5b626f] sm:text-lg"
+              {...fadeUp(0.16)}
+              className="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-[17px]"
             >
-              I'm <strong className="font-semibold text-[#1b1e24]">Ankit Gurjar</strong> — a specialized{' '}
-              <span className="font-semibold text-[#1b1e24]">Java Backend Developer</span> and{' '}
-              <span className="font-semibold text-[#1b1e24]">top website developer &amp; engineer</span>. I design,
-              build, and support high-throughput Spring Boot microservices, real-time WebSockets, and conversion-focused
-              web applications that perform flawlessly under heavy production workloads.
+              I architect high-throughput <strong className="font-semibold text-ink">Spring Boot 3 microservices</strong>,{' '}
+              <strong className="font-semibold text-ink">real-time STOMP WebSocket</strong> trading feeds, and{' '}
+              <strong className="font-semibold text-ink">production React &amp; Android apps</strong>. Proven track
+              record with 420+ sole-architect commits, 45+ live REST APIs, and 3 shipped Android APKs.
             </motion.p>
 
-            {/* Stack Pills in Blue Square X styling */}
-            <motion.div {...fadeUp(0.3)} className="mt-8 flex flex-wrap gap-2">
+            {/* Core Engineering Stack Pills */}
+            <motion.div {...fadeUp(0.24)} className="mt-6 flex flex-wrap gap-1.5 sm:gap-2">
               {STACK.map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] px-3 py-1.5 font-['JetBrains_Mono'] text-xs font-medium text-[#1b1e24] transition-colors hover:border-[#0229d5]/40 hover:bg-white hover:text-[#0229d5]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1 font-mono text-[11px] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-white hover:text-brand sm:px-3 sm:py-1.5 sm:text-xs"
                 >
-                  <span className="h-1.5 w-1.5 rounded-[1px] bg-[#0229d5]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                   {tech}
                 </span>
               ))}
             </motion.div>
 
-            {/* CTAs matching Blue Square X buttons: [Our Services] [Our Latest Experience] */}
-            <motion.div {...fadeUp(0.4)} className="mt-10 flex flex-wrap items-center gap-4">
+            {/* Primary & Secondary Action CTAs — Mobile-Friendly 44px+ targets */}
+            <motion.div {...fadeUp(0.32)} className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="#services"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#1b1e24] px-7 py-3 font-['Beausite_Classic',Arial,sans-serif] text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-300 hover:bg-[#0229d5] hover:shadow-lg hover:shadow-[#0229d5]/25"
+                href="#projects"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:shadow-card-hover"
               >
-                Our Services
+                Explore Proof of Work
                 <ArrowRight className="h-4 w-4" />
               </a>
 
               <a
-                href="#projects"
-                className="inline-flex min-h-[52px] items-center justify-center rounded-lg border border-[#e5e7eb] bg-white px-7 py-3 font-['Beausite_Classic',Arial,sans-serif] text-sm font-semibold tracking-wide text-[#1b1e24] shadow-sm transition-all duration-300 hover:border-[#0229d5] hover:text-[#0229d5]"
+                href="#mobile-apps"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-brand/25 bg-brand/[0.06] px-5 py-3 text-sm font-semibold text-brand transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-white"
               >
-                Our Latest Experience
-              </a>
-
-              <a
-                href="#contact"
-                className="inline-flex min-h-[52px] items-center justify-center rounded-lg border border-[#e5e7eb] bg-white px-5 py-3 font-['Beausite_Classic',Arial,sans-serif] text-sm font-semibold tracking-wide text-[#1b1e24] shadow-sm transition-all duration-300 hover:border-[#0229d5] hover:text-[#0229d5]"
-              >
-                Let’s Be in Touch
+                <Smartphone className="h-4 w-4" />
+                Mobile Apps &amp; APKs
               </a>
 
               <a
@@ -129,22 +196,27 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 download="Ankit_Kumar_Gurjar_Resume.pdf"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg border border-[#e5e7eb] bg-white px-5 py-3 font-['Beausite_Classic',Arial,sans-serif] text-sm font-medium text-[#5b626f] transition-colors hover:border-[#1b1e24] hover:text-[#1b1e24]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-ink shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300"
               >
                 <Download className="h-4 w-4" />
                 Resume
               </a>
             </motion.div>
 
-            {/* Social links */}
-            <motion.div {...fadeUp(0.5)} className="mt-10 flex items-center gap-3">
-              <span className="font-['JetBrains_Mono'] text-xs uppercase tracking-wider text-[#8f96a3]">
-                Connect:
+            {/* Direct Recruiter Links */}
+            <motion.div {...fadeUp(0.4)} className="mt-7 flex flex-wrap items-center gap-3">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Profiles:
               </span>
               {[
-                { icon: Github, href: 'https://github.com/ankitdoi-coder', label: 'GitHub' },
-                { icon: Linkedin, href: 'https://www.linkedin.com/in/ankit-kumar-gurjar/', label: 'LinkedIn' },
-                { icon: Mail, href: 'mailto:ankitdoi82@gmail.com', label: 'Email' },
+                { icon: Github, href: 'https://github.com/ankitdoi-coder', label: 'GitHub', text: 'ankitdoi-coder' },
+                {
+                  icon: Linkedin,
+                  href: 'https://www.linkedin.com/in/ankit-kumar-gurjar/',
+                  label: 'LinkedIn',
+                  text: 'LinkedIn',
+                },
+                { icon: Mail, href: 'mailto:ankitdoi82@gmail.com', label: 'Email', text: 'ankitdoi82@gmail.com' },
               ].map((item) => (
                 <a
                   key={item.label}
@@ -152,151 +224,161 @@ export default function Hero() {
                   target={item.href.startsWith('http') ? '_blank' : undefined}
                   rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={item.label}
-                  className="grid h-10 w-10 place-items-center rounded-lg border border-[#e5e7eb] bg-white text-[#5b626f] shadow-sm transition-all duration-200 hover:border-[#0229d5] hover:text-[#0229d5]"
+                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-ink-secondary shadow-sm transition-all duration-200 hover:border-brand/40 hover:text-brand"
                 >
-                  <item.icon className="h-4 w-4" />
+                  <item.icon className="h-3.5 w-3.5" />
+                  <span>{item.text}</span>
                 </a>
               ))}
             </motion.div>
           </div>
 
-          {/* RIGHT: High-End Architectural Terminal Display */}
+          {/* RIGHT: Interactive Engineering Proof Console */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.2, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="relative"
           >
-            {/* Terminal Window */}
-            <div className="overflow-hidden rounded-lg border border-[#1b1e24] bg-[#111317] text-white shadow-2xl shadow-black/15">
-              <div className="flex items-center justify-between border-b border-[#232a32] bg-[#171a20] px-4 py-3">
+            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0b0f19] text-white shadow-elevated">
+              {/* Console Top Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#111827] px-4 py-3">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#3a424b]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#3a424b]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#3a424b]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
                   </div>
-                  <span className="ml-2 flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs text-[#8f96a3]">
-                    <Terminal className="h-3 w-3 text-[#0229d5]" />
-                    systems-console
+                  <span className="ml-2 flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+                    <Terminal className="h-3.5 w-3.5 text-brand" />
+                    proof-of-work.sh
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                   <button
                     onClick={handleCopy}
-                    title="Copy curl command"
-                    className="flex items-center gap-1 rounded border border-[#2e353f] bg-[#1b1e24] px-2 py-1 font-['JetBrains_Mono'] text-[10px] text-[#8f96a3] transition-colors hover:border-[#0229d5] hover:text-white"
+                    title="Copy command"
+                    className="flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-slate-300 transition-colors hover:border-brand hover:text-white"
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3 w-3 text-[#0229d5]" />
-                        <span className="text-[#0229d5]">copied</span>
+                        <Check className="h-3 w-3 text-emerald-400" />
+                        <span className="text-emerald-400">copied</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-3 w-3" />
-                        <span>copy curl</span>
+                        <span>copy</span>
                       </>
                     )}
                   </button>
-                  <span className="flex items-center gap-1.5 font-['JetBrains_Mono'] text-[11px] text-white">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0229d5] animate-pulse" />
-                    200 OK · 42ms
+                  <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                    {currentTab.status}
                   </span>
                 </div>
               </div>
 
-              <div className="p-5 font-['JetBrains_Mono'] text-xs sm:text-[13px] leading-relaxed">
-                <p className="text-[#8f96a3]">
-                  <span className="text-[#0229d5] font-semibold">$</span> curl -s api.ankit.dev/profile | jq
+              {/* Interactive System Switcher Tabs */}
+              <div className="flex gap-1 border-b border-white/10 bg-[#0f1623] px-3 py-2 overflow-x-auto">
+                {CONSOLE_TABS.map((tab) => {
+                  const active = tab.id === activeConsole;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveConsole(tab.id)}
+                      className={`relative shrink-0 rounded-lg px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                        active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="heroConsoleTab"
+                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                          className="absolute inset-0 rounded-lg bg-brand/90"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Console Body */}
+              <div className="p-5 font-mono text-xs leading-relaxed">
+                <p className="truncate text-slate-400">
+                  <span className="font-semibold text-brand">$</span> {currentTab.cmd}
                 </p>
-                <pre className="mt-3 whitespace-pre-wrap break-words overflow-x-auto text-[#e5e7eb] font-['JetBrains_Mono'] text-xs">
-{`{
-  "engineer": "Ankit Gurjar",
-  "discipline": "Java Backend Developer & Top Website Engineer",
-  "currentRole": "Navrasa IT Solutions (Real-Time Trading)",
-  "specialties": [
-    "High-Throughput Microservices (Spring Boot 3)",
-    "Real-Time WebSockets & Event-Driven Streaming",
-    "Stateless Security & Atomic Redis Guardrails",
-    "Full-Stack Conversion-Engineered Web Applications"
-  ],
-  "productionUptime": "100%",
-  "status": "ready-for-production"
-}`}
-                </pre>
-                <p className="mt-3 text-[#8f96a3]">
-                  <span className="text-[#0229d5] font-semibold">$</span>{' '}
-                  <span className="inline-block h-3.5 w-2 animate-pulse bg-[#0229d5] align-middle" />
-                </p>
+
+                <AnimatePresence mode="wait">
+                  <motion.pre
+                    key={currentTab.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                    className="mt-3 overflow-x-auto whitespace-pre-wrap break-words font-mono text-[11.5px] leading-relaxed text-slate-200 sm:text-xs"
+                  >
+                    {currentTab.payload}
+                  </motion.pre>
+                </AnimatePresence>
               </div>
             </div>
 
-            {/* Quick Metrics Under Terminal */}
-            <div className="mt-4 grid grid-cols-3 divide-x divide-[#e5e7eb] rounded-lg border border-[#e5e7eb] bg-white px-4 py-4 text-center shadow-sm">
-              <div className="px-2">
-                <div className="font-['Beausite_Classic',Arial,sans-serif] text-lg sm:text-xl font-semibold text-[#1b1e24] [letter-spacing:-1px]">
-                  1.5+ yrs
+            {/* Verified Proof Strip directly under Console */}
+            <div className="mt-3.5 grid grid-cols-3 gap-2.5">
+              <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
+                  <Activity className="h-3 w-3 text-brand" />
+                  Commits
                 </div>
-                <div className="mt-0.5 font-['JetBrains_Mono'] text-[11px] text-[#5b626f]">
-                  production exp
-                </div>
+                <div className="mt-1 font-display text-lg font-bold text-ink tabular-nums sm:text-xl">480+</div>
+                <div className="font-mono text-[10px] text-ink-muted">sole architect</div>
               </div>
-              <div className="px-2">
-                <div className="font-['Beausite_Classic',Arial,sans-serif] text-lg sm:text-xl font-semibold text-[#1b1e24] [letter-spacing:-1px]">
-                  45+
+              <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
+                  <Cpu className="h-3 w-3 text-brand" />
+                  REST APIs
                 </div>
-                <div className="mt-0.5 font-['JetBrains_Mono'] text-[11px] text-[#5b626f]">
-                  APIs deployed
-                </div>
+                <div className="mt-1 font-display text-lg font-bold text-ink tabular-nums sm:text-xl">45+</div>
+                <div className="font-mono text-[10px] text-ink-muted">Spring Boot 3</div>
               </div>
-              <div className="px-2">
-                <div className="font-['Beausite_Classic',Arial,sans-serif] text-lg sm:text-xl font-semibold text-[#0229d5] [letter-spacing:-1px]">
-                  100%
+              <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
+                  <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                  Shipped
                 </div>
-                <div className="mt-0.5 font-['JetBrains_Mono'] text-[11px] text-[#5b626f]">
-                  uptime record
-                </div>
+                <div className="mt-1 font-display text-lg font-bold text-brand tabular-nums sm:text-xl">3 APKs</div>
+                <div className="font-mono text-[10px] text-ink-muted">+ 4 client sites</div>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Trusted by the industry leaders proof strip matching Blue Square X */}
+        {/* Attached Trust / Proof Bar */}
         <motion.div
-          {...fadeUp(0.6)}
-          className="mt-16 border-t border-[#e5e7eb] pt-10"
+          {...fadeUp(0.45)}
+          className="mt-14 border-t border-slate-200/80 pt-8"
         >
-          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <span className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest text-[#8f96a3]">
-              Trusted by industry leaders:
+          <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-ink-muted">
+              Production Experience &amp; Client Deployments
             </span>
-            <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 font-['Beausite_Classic',Arial,sans-serif] text-sm font-semibold tracking-tight text-[#1b1e24]">
-              <span className="flex items-center gap-1.5 transition-colors hover:text-[#0229d5]">
-                <span className="h-1.5 w-1.5 rounded-[1px] bg-[#0229d5]" />
-                Navrasa IT Solutions
-              </span>
-              <span className="flex items-center gap-1.5 transition-colors hover:text-[#0229d5]">
-                <span className="h-1.5 w-1.5 rounded-[1px] bg-[#0229d5]" />
-                SAG Infotech
-              </span>
-              <span className="flex items-center gap-1.5 transition-colors hover:text-[#0229d5]">
-                <span className="h-1.5 w-1.5 rounded-[1px] bg-[#0229d5]" />
-                The Delicious Yard
-              </span>
-              <span className="flex items-center gap-1.5 transition-colors hover:text-[#0229d5]">
-                <span className="h-1.5 w-1.5 rounded-[1px] bg-[#0229d5]" />
-                Khandelwal Dental Clinic
-              </span>
-              <span className="flex items-center gap-1.5 transition-colors hover:text-[#0229d5]">
-                <span className="h-1.5 w-1.5 rounded-[1px] bg-[#0229d5]" />
-                Pizza World
-              </span>
-              <span className="flex items-center gap-1.5 transition-colors hover:text-[#0229d5]">
-                <span className="h-1.5 w-1.5 rounded-[1px] bg-[#0229d5]" />
-                The Kitchen 21
-              </span>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5 text-sm font-semibold text-ink-secondary">
+              {[
+                'Navrasa IT Solutions',
+                'SAG Infotech Pvt. Ltd.',
+                'The Delicious Yard',
+                'Khandelwal Dental Clinic',
+                'Pizza World',
+                'The Kitchen 21',
+              ].map((org) => (
+                <span key={org} className="flex items-center gap-2 transition-colors hover:text-brand">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand/70" />
+                  {org}
+                </span>
+              ))}
             </div>
           </div>
         </motion.div>

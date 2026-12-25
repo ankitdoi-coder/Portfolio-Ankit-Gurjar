@@ -1,104 +1,150 @@
 // eslint-disable-next-line no-unused-vars
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Server, Database, ShieldCheck, Layout, Wrench, Sparkles } from 'lucide-react';
+import { Server, Database, ShieldCheck, Layout, Smartphone, Sparkles } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
 
 const skills = [
   {
-    category: 'Backend Core & Microservices',
+    category: 'Java & Spring Boot Backend',
     icon: Server,
-    items: ['Java 17', 'Spring Boot 3', 'Spring MVC', 'WebSockets (STOMP)', 'Spring Events', 'REST API Architecture', 'Hibernate & JPA', 'Bean Validation'],
+    items: [
+      'Java 17',
+      'Spring Boot 3',
+      'Spring MVC',
+      'WebSockets (STOMP)',
+      'Spring Events',
+      'REST API Design',
+      'Hibernate & JPA',
+      'Bean Validation',
+    ],
   },
   {
-    category: 'Data Systems & Caching',
+    category: 'Databases & Caching',
     icon: Database,
-    items: ['PostgreSQL', 'MySQL', 'Redis In-Memory', 'Distributed Locks', 'Schema Modeling', 'Query Indexing & Tuning'],
+    items: [
+      'PostgreSQL',
+      'MySQL',
+      'Redis In-Memory',
+      'Distributed Locks',
+      'Schema Modeling',
+      'Query Indexing & Tuning',
+    ],
   },
   {
-    category: 'API Security & Governance',
+    category: 'Security & Payments',
     icon: ShieldCheck,
-    items: ['Stateless JWT', 'Spring Security 6', 'OAuth 2.0 Login', 'Role-Based Access Control', 'Swagger / OpenAPI 3', 'HMAC-SHA256 Signatures'],
+    items: [
+      'Stateless JWT',
+      'Spring Security 6',
+      'OAuth 2.0 Login',
+      'RBAC Access Control',
+      'Swagger / OpenAPI 3',
+      'Razorpay HMAC-SHA256',
+    ],
   },
   {
-    category: 'Frontend & Reactive UI',
+    category: 'Frontend Engineering',
     icon: Layout,
-    items: ['React 19', 'Angular', 'TypeScript', 'Tailwind CSS', 'Vite', 'TanStack Router', 'Framer Motion', 'Responsive UI/UX'],
+    items: [
+      'React 19',
+      'Angular & RxJS',
+      'TypeScript',
+      'Tailwind CSS',
+      'Vite',
+      'TanStack Router',
+      'Framer Motion',
+      'Redux Toolkit',
+    ],
   },
   {
-    category: 'DevOps & Cloud Integrations',
-    icon: Wrench,
-    items: ['Docker Containers', 'Git & GitHub', 'Maven Build Tool', 'Postman API Suite', 'Razorpay Payments API', 'Cloudinary CDN'],
+    category: 'Mobile Apps & AI Agents',
+    icon: Smartphone,
+    items: [
+      'React Native & Expo',
+      'Expo Router',
+      'Skia & FFmpeg.wasm',
+      'SecureStore + SQLite',
+      'EAS Android Builds',
+      'OpenAI / Gemini / Groq APIs',
+    ],
   },
   {
-    category: 'Distributed & Emerging Systems',
+    category: 'Distributed & DevOps',
     icon: Sparkles,
-    items: ['Spring Cloud Gateway', 'Eureka Discovery', 'JUnit 5 & Mockito', 'Apache Kafka', 'OpenAI & Groq LLM APIs', 'High Concurrency'],
+    items: [
+      'Spring Cloud Gateway',
+      'Eureka Discovery',
+      'Docker Containers',
+      'JUnit 5 & Mockito',
+      'Apache Kafka',
+      'Git & Maven',
+    ],
     exploring: true,
   },
 ];
 
 export default function Skills() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section id="skills" className="relative overflow-hidden bg-white px-4 py-24 sm:px-6 lg:px-8">
+    <section
+      id="skills"
+      className="relative overflow-hidden border-t border-slate-200/80 bg-surface-subtle px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+    >
       <div className="mx-auto max-w-7xl">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-12"
         >
-          <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold tracking-wider text-[#0229d5] uppercase">
-            <span className="h-2 w-2 rounded-[2px] bg-[#0229d5]" />
-            Products &amp; Technologies
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">
+            <Server className="h-3.5 w-3.5" />
+            Technical Stack &amp; Capabilities
           </div>
-          <h2 className="mt-3 font-['Beausite_Classic',Arial,sans-serif] text-3xl font-medium tracking-tight text-[#1b1e24] sm:text-4xl lg:text-5xl [letter-spacing:-1.6px]">
-            The technology stack behind secure, scalable platforms.
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            Core Engineering Stack.
           </h2>
-          <p className="mt-4 max-w-3xl font-['Beausite_Classic',Arial,sans-serif] text-base text-[#5b626f] sm:text-lg">
-            A comprehensive matrix of languages, frameworks, and database engines grouped by how they are deployed and orchestrated in enterprise production.
+          <p className="mt-3 max-w-3xl text-base text-ink-secondary sm:text-lg">
+            Production-tested tools across Java backend microservices, relational &amp; in-memory data stores, reactive
+            web apps, and AI-powered mobile applications.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill, index) => (
             <motion.div
               key={skill.category}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
+              transition={{ duration: 0.45, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
             >
               <SpotlightCard
-                className={`h-full p-8 ${
-                  skill.exploring
-                    ? 'border-dashed border-[#e5e7eb] bg-[#f8f9fa]/70'
-                    : 'border-[#e5e7eb] bg-white'
+                className={`h-full p-6 sm:p-7 ${
+                  skill.exploring ? 'border-dashed bg-slate-50/80' : 'bg-white'
                 }`}
               >
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="grid h-12 w-12 place-items-center rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] text-[#0229d5]">
+                <div className="mb-5 flex items-center justify-between">
+                  <div className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-slate-50 text-brand">
                     <skill.icon className="h-5 w-5" />
                   </div>
                   {skill.exploring && (
-                    <span className="rounded-md border border-[#0229d5]/20 bg-[#0229d5]/5 px-2.5 py-1 font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#0229d5]">
-                      Active Horizon
+                    <span className="rounded-full border border-brand/25 bg-brand/[0.06] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">
+                      Scaling Up
                     </span>
                   )}
                 </div>
 
-                <h3 className="mb-4 font-['Beausite_Classic',Arial,sans-serif] text-xl font-semibold text-[#1b1e24] [letter-spacing:-0.8px]">
-                  {skill.category}
-                </h3>
+                <h3 className="mb-4 font-display text-lg font-bold text-ink">{skill.category}</h3>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {skill.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-md border border-[#e5e7eb] bg-[#f8f9fa] px-3 py-1 font-['JetBrains_Mono'] text-xs text-[#1b1e24] transition-colors hover:border-[#0229d5]/40 hover:bg-white hover:text-[#0229d5]"
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-ink transition-colors hover:border-brand/40 hover:bg-white hover:text-brand"
                     >
                       {item}
                     </span>

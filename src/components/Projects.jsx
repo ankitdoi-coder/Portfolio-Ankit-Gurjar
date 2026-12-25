@@ -1,7 +1,20 @@
 // eslint-disable-next-line no-unused-vars
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { ExternalLink, Github, PlayCircle, X, Maximize2, ImagePlus } from 'lucide-react';
+import {
+  ExternalLink,
+  Github,
+  PlayCircle,
+  X,
+  Maximize2,
+  ImagePlus,
+  GitCommit,
+  ShieldCheck,
+  Server,
+  Layers,
+  Lock,
+  CreditCard,
+} from 'lucide-react';
 
 // Healthcare System — role-based views
 import healthcareAdminDashboard from '../assets/screenshots/healthcare/admin-dashboard.png';
@@ -40,17 +53,32 @@ import bookstoreHomepage from '../assets/screenshots/bookstore/homepage-catalog.
 import bookstoreCartCheckout from '../assets/screenshots/bookstore/cart-checkout.png';
 import bookstoreAdminPanel from '../assets/screenshots/bookstore/admin-product-panel.png';
 
-// Flagship project — shown in a prominent featured card
 const featuredProject = {
   title: 'Smart Healthcare Appointment & Records Platform',
-  tagline: 'Enterprise multi-role healthcare system — Admin / Doctor / Patient / Clinical Workflows',
+  tagline: 'Enterprise multi-role clinical platform — 45+ REST APIs · 9 Domain Modules · 420+ Sole-Engineer Commits',
   highlights: [
     '45+ REST APIs architected across 9 domain modules, packaged by business feature so modules deploy independently',
     'Stateless JWT authentication with RBAC across 3 roles, Google OAuth2 login, and Redis-backed token blacklisting for true server-side logout',
     'Razorpay payment gateway integration with server-side HMAC-SHA256 signature verification across the entire checkout order lifecycle',
     'Billing & revenue module with comprehensive payment audit trails, real-time analytics, and server-side pagination across 8 list endpoints',
-    'Modern React 19 + Redux Toolkit frontend with 3 dedicated role dashboards, fully documented via Swagger/OpenAPI — 420+ commits as sole engineer',
+    'Modern React 19 + Redux Toolkit frontend with 3 dedicated role dashboards, fully documented via Swagger/OpenAPI',
     'LLM-powered assistant layer (OpenAI API integration) for natural-language patient symptom triage and automated routing',
+  ],
+  modules: [
+    { name: 'Auth & OAuth2', desc: 'JWT issuance, refresh rotation, Google OAuth2 & Redis token blacklist' },
+    { name: 'Patient Core', desc: 'Medical history, profile, vitals & digital prescription access' },
+    { name: 'Doctor Suite', desc: 'Consultation slots, calendar scheduling & clinical diagnosis notes' },
+    { name: 'Appointments', desc: 'Conflict-free slot locking, status state machine & reminders' },
+    { name: 'Razorpay Billing', desc: 'Order creation, HMAC-SHA256 webhook verification & PDF invoices' },
+    { name: 'Admin Analytics', desc: 'Revenue metrics, department KPIs & paginated audit logs' },
+    { name: 'Enquiry Desk', desc: 'Patient support tickets & automated triage routing' },
+    { name: 'AI Symptom Layer', desc: 'OpenAI-backed natural-language symptom pre-screening' },
+    { name: 'OpenAPI Contract', desc: 'Full Swagger UI documentation & DTO bean validation' },
+  ],
+  rbacMatrix: [
+    { role: 'ADMIN', access: 'Department CRUD, doctor onboarding, platform revenue analytics, enquiry resolution & audit trails' },
+    { role: 'DOCTOR', access: 'Availability slot management, calendar view, patient medical records & digital prescriptions' },
+    { role: 'PATIENT', access: 'Doctor discovery, real-time slot booking, Razorpay checkout, invoice history & AI symptom triage' },
   ],
   tech: ['Java 17', 'Spring Boot 3.5', 'Spring Security', 'JWT', 'Redis', 'OAuth2', 'Razorpay', 'MySQL', 'React 19', 'Swagger', 'OpenAI API'],
   github: 'https://github.com/ankitdoi-coder/HealthCare-Appointment-and-Record-System-OverView.git',
@@ -76,6 +104,7 @@ const featuredProject = {
 
 const projects = [
   {
+    category: 'backend',
     title: 'High-Throughput API Gateway & Guardrail System',
     tagline: 'Distributed Spring Boot microservice with atomic Redis locks & bot defense',
     highlights: [
@@ -94,6 +123,7 @@ const projects = [
     ],
   },
   {
+    category: 'backend',
     title: 'Personal Finance Tracking & Analytics Engine',
     tagline: 'Multi-user FinTech platform with strict per-user tenant isolation',
     highlights: [
@@ -113,6 +143,7 @@ const projects = [
     ],
   },
   {
+    category: 'fullstack',
     title: 'Movie Streaming & Catalog Platform',
     tagline: 'Reactive SPA for catalog management and high-volume media exploration',
     highlights: [
@@ -131,6 +162,7 @@ const projects = [
     ],
   },
   {
+    category: 'fullstack',
     title: 'Online Book Store E-Commerce System',
     tagline: 'Full-stack transactional web application with dual customer/admin roles',
     highlights: [
@@ -152,11 +184,11 @@ const projects = [
 
 function TechTags({ tech }) {
   return (
-    <div className="mb-6 flex flex-wrap gap-1.5">
+    <div className="mb-5 flex flex-wrap gap-1.5">
       {tech.map((t) => (
         <span
           key={t}
-          className="rounded-md border border-[#e5e7eb] bg-[#f8f9fa] px-2.5 py-1 font-['JetBrains_Mono'] text-xs font-medium text-[#1b1e24] transition-colors hover:border-[#0229d5]/30 hover:bg-white hover:text-[#0229d5]"
+          className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-ink transition-colors hover:border-brand/30 hover:bg-white hover:text-brand"
         >
           {t}
         </span>
@@ -173,7 +205,7 @@ function ProjectLinks({ github, demo, demoType }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="View source code on GitHub"
-        className="inline-flex items-center gap-2 rounded-lg border border-[#e5e7eb] bg-white px-5 py-2.5 font-['Beausite_Classic',Arial,sans-serif] text-xs font-semibold uppercase tracking-wider text-[#1b1e24] shadow-sm transition-all duration-200 hover:border-[#0229d5] hover:text-[#0229d5]"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-ink shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand"
       >
         <Github className="h-4 w-4" />
         Source Code
@@ -183,13 +215,9 @@ function ProjectLinks({ github, demo, demoType }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={demoType === 'video' ? 'Watch demo video' : 'Open live demo'}
-        className="inline-flex items-center gap-2 rounded-lg bg-[#1b1e24] px-5 py-2.5 font-['Beausite_Classic',Arial,sans-serif] text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-[#0229d5]"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand"
       >
-        {demoType === 'video' ? (
-          <PlayCircle className="h-4 w-4" />
-        ) : (
-          <ExternalLink className="h-4 w-4" />
-        )}
+        {demoType === 'video' ? <PlayCircle className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
         {demoType === 'video' ? 'Watch Demo Video' : 'Open Live Demo'}
       </a>
     </div>
@@ -204,10 +232,7 @@ function ScreenshotGallery({ screenshots }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const visibleShots = hasRoles
-    ? screenshots.filter((s) => s.role === activeRole)
-    : screenshots;
-
+  const visibleShots = hasRoles ? screenshots.filter((s) => s.role === activeRole) : screenshots;
   const active = visibleShots[activeIndex] || visibleShots[0];
 
   const handleRoleChange = (role) => {
@@ -217,17 +242,16 @@ function ScreenshotGallery({ screenshots }) {
 
   return (
     <div className="mb-6">
-      {/* Role tabs */}
       {hasRoles && (
-        <div className="mb-3 flex flex-wrap gap-2">
+        <div className="mb-3 flex flex-wrap gap-1.5">
           {roles.map((role) => (
             <button
               key={role}
               onClick={() => handleRoleChange(role)}
-              className={`rounded-lg px-3.5 py-1.5 font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-wider transition-all duration-200 ${
+              className={`min-h-[36px] rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 ${
                 activeRole === role
-                  ? 'bg-[#0229d5] text-white shadow-sm'
-                  : 'border border-[#e5e7eb] bg-white text-[#5b626f] hover:border-[#0229d5] hover:text-[#1b1e24]'
+                  ? 'bg-brand text-white shadow-sm'
+                  : 'border border-slate-200 bg-white text-ink-secondary hover:border-brand/40 hover:text-ink'
               }`}
             >
               {role}
@@ -236,16 +260,15 @@ function ScreenshotGallery({ screenshots }) {
         </div>
       )}
 
-      {/* Screen tabs within role */}
-      <div className="mb-4 flex flex-wrap gap-1.5">
+      <div className="mb-3.5 flex flex-wrap gap-1.5">
         {visibleShots.map((s, i) => (
           <button
             key={s.label}
             onClick={() => setActiveIndex(i)}
-            className={`rounded-md px-3 py-1 font-['JetBrains_Mono'] text-xs transition-colors ${
+            className={`min-h-[32px] rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors ${
               activeIndex === i
-                ? 'bg-[#1b1e24] text-white font-semibold'
-                : 'bg-[#f8f9fa] text-[#5b626f] hover:bg-[#e5e7eb] hover:text-[#1b1e24]'
+                ? 'bg-ink font-semibold text-white'
+                : 'bg-slate-100 text-ink-secondary hover:bg-slate-200 hover:text-ink'
             }`}
           >
             {s.label}
@@ -253,40 +276,43 @@ function ScreenshotGallery({ screenshots }) {
         ))}
       </div>
 
-      {/* Active Screenshot Display */}
-      <div className="group relative overflow-hidden rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] shadow-sm">
+      <div className="group relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-sm">
         {active && active.img ? (
           <button
             onClick={() => setLightboxOpen(true)}
             className="block w-full text-left"
             aria-label={`View ${active.label} full size`}
           >
-            <img
-              src={active.img}
-              alt={active.label}
-              loading="lazy"
-              className="max-h-[440px] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
-            />
-            <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-lg bg-white/90 px-3 py-1.5 font-['JetBrains_Mono'] text-xs font-medium text-[#1b1e24] shadow-md backdrop-blur opacity-0 transition-opacity group-hover:opacity-100">
-              <Maximize2 className="h-3.5 w-3.5 text-[#0229d5]" />
-              Expand Screenshot
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={active.label}
+                initial={{ opacity: 0.4, scale: 0.99 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.4 }}
+                transition={{ duration: 0.25 }}
+                src={active.img}
+                alt={active.label}
+                loading="lazy"
+                className="max-h-[420px] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
+              />
+            </AnimatePresence>
+            <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-1.5 font-mono text-[11px] font-medium text-ink shadow-md backdrop-blur transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+              <Maximize2 className="h-3.5 w-3.5 text-brand" />
+              Expand
             </span>
           </button>
         ) : (
-          <div className="flex h-64 flex-col items-center justify-center gap-3 border-b border-dashed border-[#e5e7eb] text-[#8f96a3]">
+          <div className="flex h-64 flex-col items-center justify-center gap-3 border-b border-dashed border-slate-200 text-ink-muted">
             <ImagePlus className="h-8 w-8" />
-            <span className="font-['JetBrains_Mono'] text-xs">screenshot preview coming soon</span>
+            <span className="font-mono text-xs">screenshot preview coming soon</span>
           </div>
         )}
-        <div className="border-t border-[#e5e7eb] bg-white px-5 py-3">
-          <div className="font-['Beausite_Classic',Arial,sans-serif] text-sm font-semibold text-[#1b1e24]">
-            {active?.label}
-          </div>
-          <p className="mt-0.5 text-xs text-[#5b626f]">{active?.desc}</p>
+        <div className="border-t border-slate-200 bg-white px-4 py-3 sm:px-5">
+          <div className="text-sm font-semibold text-ink">{active?.label}</div>
+          <p className="mt-0.5 text-xs text-ink-secondary">{active?.desc}</p>
         </div>
       </div>
 
-      {/* Lightbox Modal */}
       <AnimatePresence>
         {lightboxOpen && active?.img && (
           <motion.div
@@ -294,11 +320,11 @@ function ScreenshotGallery({ screenshots }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-[#111317]/90 p-4 backdrop-blur-md md:p-10"
+            className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-slate-950/90 p-4 backdrop-blur-md md:p-10"
           >
             <button
               onClick={() => setLightboxOpen(false)}
-              className="absolute right-6 top-6 grid h-11 w-11 place-items-center rounded-full bg-white text-[#1b1e24] shadow-lg transition-transform hover:scale-105"
+              className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-white text-ink shadow-lg transition-transform hover:scale-105"
               aria-label="Close preview"
             >
               <X className="h-5 w-5" />
@@ -309,7 +335,7 @@ function ScreenshotGallery({ screenshots }) {
               onClick={(e) => e.stopPropagation()}
               src={active.img}
               alt={active.label}
-              className="max-h-[90vh] max-w-[95vw] rounded-xl object-contain shadow-2xl"
+              className="max-h-[88vh] max-w-[95vw] rounded-xl object-contain shadow-2xl"
             />
           </motion.div>
         )}
@@ -319,102 +345,109 @@ function ScreenshotGallery({ screenshots }) {
 }
 
 const projectTabs = [
-  { id: 'all', label: 'All Systems' },
-  { id: 'healthcare', label: 'Healthcare Platform' },
-  { id: 'gateway', label: 'API Gateway & Guardrails' },
-  { id: 'finance', label: 'Finance Engine' },
-  { id: 'movie', label: 'Movie Streaming' },
-  { id: 'bookstore', label: 'Bookstore E-Commerce' },
+  { id: 'all', label: 'All Systems (5)' },
+  { id: 'healthcare', label: 'Healthcare Flagship' },
+  { id: 'backend', label: 'Java / Spring Boot' },
+  { id: 'fullstack', label: 'Full-Stack & Angular' },
+];
+
+const healthcareProofModes = [
+  { id: 'screens', label: 'Live Role Screens (14)', icon: Layers },
+  { id: 'modules', label: '9 Domain Modules & APIs', icon: Server },
+  { id: 'security', label: 'Security & RBAC Proof', icon: Lock },
 ];
 
 export default function Projects() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
   const [activeTab, setActiveTab] = useState('all');
+  const [proofMode, setProofMode] = useState('screens');
 
   const showHealthcare = activeTab === 'all' || activeTab === 'healthcare';
-
   const visibleSecondary = projects.filter((p) => {
     if (activeTab === 'all') return true;
-    if (activeTab === 'gateway' && p.title.includes('API Gateway')) return true;
-    if (activeTab === 'finance' && p.title.includes('Finance')) return true;
-    if (activeTab === 'movie' && p.title.includes('Movie')) return true;
-    if (activeTab === 'bookstore' && p.title.includes('Book Store')) return true;
-    return false;
+    return p.category === activeTab;
   });
 
   return (
-    <section id="projects" className="relative overflow-hidden bg-white px-4 py-24 sm:px-6 lg:px-8">
+    <section id="projects" className="relative overflow-hidden bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header matching Blue Square X "Vision + Reality" */}
+        {/* Header */}
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10"
         >
-          <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold tracking-wider text-[#0229d5] uppercase">
-            <span className="h-2 w-2 rounded-[2px] bg-[#0229d5]" />
-            Vision + Reality
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">
+            <GitCommit className="h-3.5 w-3.5" />
+            Verified Proof of Work · Backend &amp; Full-Stack
           </div>
-          <h2 className="mt-3 font-['Beausite_Classic',Arial,sans-serif] text-3xl font-medium tracking-tight text-[#1b1e24] sm:text-4xl lg:text-5xl [letter-spacing:-1.6px]">
-            Engineered systems delivered into real production.
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            Production Systems &amp; Architecture.
           </h2>
-          <p className="mt-4 max-w-3xl font-['Beausite_Classic',Arial,sans-serif] text-base text-[#5b626f] sm:text-lg">
-            A portfolio of production-grade backend microservices and full-stack platforms engineered with data consistency, concurrency guardrails, and architectural integrity.
+          <p className="mt-3 max-w-3xl text-base text-ink-secondary sm:text-lg">
+            Every system below includes real source repositories, live Swagger/console evidence, database tuning
+            metrics, and multi-role UI walkthroughs built end-to-end.
           </p>
 
-          {/* System Tabs matching Blue Square X [Gaylord] [Folkestone Triennial] [Pagani] [26th&2nd Wynwood] */}
-          <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#e5e7eb] pb-4">
-            <span className="mr-2 font-['JetBrains_Mono'] text-xs uppercase tracking-wider text-[#8f96a3]">
-              Filter By System:
-            </span>
-            {projectTabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`rounded-lg px-4 py-2 font-['Beausite_Classic',Arial,sans-serif] text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
-                  activeTab === tab.id
-                    ? 'bg-[#1b1e24] text-white shadow-sm'
-                    : 'border border-[#e5e7eb] bg-white text-[#5b626f] hover:border-[#0229d5] hover:text-[#1b1e24]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          {/* Filter Tabs */}
+          <div className="mt-7 flex flex-wrap items-center gap-2 border-b border-slate-200/80 pb-4">
+            {projectTabs.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+                    active ? 'text-white' : 'border border-slate-200 bg-white text-ink-secondary hover:border-brand/40 hover:text-ink'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="projectFilterPill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                      className="absolute inset-0 rounded-lg bg-ink"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </motion.div>
 
-        {/* Featured Flagship Project Card */}
+        {/* FLAGSHIP HEALTHCARE PLATFORM */}
         {showHealthcare && (
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="relative mb-12 rounded-lg border-2 border-[#0229d5]/30 bg-white p-6 sm:p-10 shadow-sm"
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mb-12 overflow-hidden rounded-2xl border-2 border-brand/25 bg-white p-5 shadow-card sm:p-9"
           >
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#0229d5] px-3 py-1 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-wider text-white">
-                <span className="h-1.5 w-1.5 rounded-[1px] bg-white" />
-                Flagship Platform Showcase
-              </span>
-              <span className="font-['JetBrains_Mono'] text-xs text-[#5b626f]">
-                420+ Commits · Sole Architect &amp; Engineer
-              </span>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                  Flagship Backend + Full-Stack
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-800">
+                  <GitCommit className="h-3.5 w-3.5" />
+                  420+ Commits · Sole Engineer
+                </span>
+              </div>
+              <span className="font-mono text-xs text-ink-muted">9 Modules · 45+ REST Endpoints</span>
             </div>
 
-            <h3 className="font-['Beausite_Classic',Arial,sans-serif] text-2xl sm:text-3xl font-semibold text-[#1b1e24] [letter-spacing:-1.2px]">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               {featuredProject.title}
             </h3>
-            <p className="mt-2 font-['Beausite_Classic',Arial,sans-serif] text-base text-[#5b626f]">
-              {featuredProject.tagline}
-            </p>
+            <p className="mt-1.5 text-sm text-ink-secondary sm:text-base">{featuredProject.tagline}</p>
 
-            <ul className="my-6 grid gap-x-8 gap-y-3 md:grid-cols-2">
+            <ul className="my-6 grid gap-x-8 gap-y-2.5 md:grid-cols-2">
               {featuredProject.highlights.map((h) => (
-                <li key={h} className="flex gap-2.5 text-sm leading-relaxed text-[#1b1e24]">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#0229d5]" />
+                <li key={h} className="flex gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -422,41 +455,124 @@ export default function Projects() {
 
             <TechTags tech={featuredProject.tech} />
 
-            {/* Interactive Role-Tabbed Screenshot Gallery */}
-            <ScreenshotGallery screenshots={featuredProject.screenshots} />
-
-            <div className="pt-2">
-              <ProjectLinks
-                github={featuredProject.github}
-                demo={featuredProject.demo}
-                demoType={featuredProject.demoType}
-              />
+            {/* Interactive Proof Mode Switcher */}
+            <div className="mb-5 flex flex-wrap gap-2 border-y border-slate-200/80 py-3">
+              {healthcareProofModes.map((m) => {
+                const active = proofMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    onClick={() => setProofMode(m.id)}
+                    className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
+                      active
+                        ? 'bg-ink text-white shadow-sm'
+                        : 'bg-slate-100 text-ink-secondary hover:bg-slate-200 hover:text-ink'
+                    }`}
+                  >
+                    <m.icon className="h-3.5 w-3.5" />
+                    {m.label}
+                  </button>
+                );
+              })}
             </div>
+
+            <AnimatePresence mode="wait">
+              {proofMode === 'screens' && (
+                <motion.div
+                  key="screens"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ScreenshotGallery screenshots={featuredProject.screenshots} />
+                </motion.div>
+              )}
+
+              {proofMode === 'modules' && (
+                <motion.div
+                  key="modules"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                >
+                  {featuredProject.modules.map((mod, idx) => (
+                    <div
+                      key={mod.name}
+                      className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:border-brand/30 hover:bg-white"
+                    >
+                      <div className="font-mono text-[10px] font-bold text-brand">
+                        MODULE 0{idx + 1}
+                      </div>
+                      <div className="mt-1 font-display text-sm font-bold text-ink">{mod.name}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-ink-secondary">{mod.desc}</p>
+                    </div>
+                  ))}
+                </motion.div>
+              )}
+
+              {proofMode === 'security' && (
+                <motion.div
+                  key="security"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="mb-6 space-y-3"
+                >
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                    {featuredProject.rbacMatrix.map((item) => (
+                      <div key={item.role} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                        <div className="inline-flex items-center gap-1.5 rounded-md bg-brand/10 px-2.5 py-1 font-mono text-[11px] font-bold text-brand">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          ROLE_{item.role}
+                        </div>
+                        <p className="mt-2.5 text-xs leading-relaxed text-ink-secondary">{item.access}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-xs text-emerald-950">
+                    <span className="flex items-center gap-1.5 font-semibold">
+                      <CreditCard className="h-4 w-4 text-emerald-700" />
+                      Razorpay HMAC-SHA256 Signature Verification
+                    </span>
+                    <span className="text-emerald-800">
+                      Every payment callback is cryptographically verified server-side before marking consultations as
+                      confirmed.
+                    </span>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <ProjectLinks
+              github={featuredProject.github}
+              demo={featuredProject.demo}
+              demoType={featuredProject.demoType}
+            />
           </motion.div>
         )}
 
-        {/* 2-Column Grid for Remaining Systems */}
+        {/* Secondary Systems Grid */}
         {visibleSecondary.length > 0 && (
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {visibleSecondary.map((project, index) => (
               <motion.div
                 key={project.title}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="flex h-full flex-col rounded-lg border border-[#e5e7eb] bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#0229d5]/40 hover:shadow-sm"
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card-hover sm:p-7"
               >
-                <h3 className="font-['Beausite_Classic',Arial,sans-serif] text-xl font-semibold text-[#1b1e24] [letter-spacing:-0.8px]">
-                  {project.title}
-                </h3>
-                <p className="mt-1 font-['Beausite_Classic',Arial,sans-serif] text-sm text-[#5b626f]">
-                  {project.tagline}
-                </p>
+                <h3 className="font-display text-xl font-bold text-ink">{project.title}</h3>
+                <p className="mt-1 text-sm text-ink-secondary">{project.tagline}</p>
 
-                <ul className="my-5 space-y-2">
+                <ul className="my-4 space-y-2">
                   {project.highlights.map((h) => (
-                    <li key={h} className="flex gap-2 text-xs leading-relaxed text-[#1b1e24]">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#0229d5]" />
+                    <li key={h} className="flex gap-2 text-xs leading-relaxed text-ink">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -466,23 +582,13 @@ export default function Projects() {
 
                 <ScreenshotGallery screenshots={project.screenshots} />
 
-                <div className="mt-auto pt-4 border-t border-[#e5e7eb]">
+                <div className="mt-auto border-t border-slate-100 pt-4">
                   <ProjectLinks github={project.github} demo={project.demo} demoType={project.demoType} />
                 </div>
               </motion.div>
             ))}
           </div>
         )}
-
-        {/* Additional Practice Work */}
-        <div className="mt-14 rounded-lg border border-dashed border-[#e5e7eb] bg-[#f8f9fa] p-8 text-center">
-          <h4 className="font-['Beausite_Classic',Arial,sans-serif] text-base font-semibold text-[#1b1e24]">
-            Additional Engineering Work &amp; Interactive Clones
-          </h4>
-          <p className="mt-2 font-['JetBrains_Mono'] text-xs text-[#5b626f]">
-            Spotify UI Clone (Audio Streams, Web API) · Netflix UI Clone (Responsive Video UI) · Microservice Event Handlers
-          </p>
-        </div>
       </div>
     </section>
   );

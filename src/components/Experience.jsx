@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-unused-vars
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
@@ -42,13 +42,13 @@ const experiences = [
     company: 'Self-Employed / Commercial Client Practice',
     period: 'Jan 2025 - Nov 2025',
     current: false,
-    tags: ['Java', 'Spring Boot', 'React', 'REST APIs', 'MySQL', 'Tailwind CSS'],
+    tags: ['Java', 'Spring Boot', 'React', 'React Native', 'MySQL', 'Tailwind CSS'],
     description:
-      'Providing end-to-end software engineering and website development services to commercial clients, specializing in full-stack Java applications and high-converting web apps.',
+      'Providing end-to-end software engineering, mobile app development, and commercial website delivery to clients, specializing in full-stack Java applications and high-converting web apps.',
     achievements: [
       'Built and shipped custom full-stack web applications and scalable Spring Boot backends',
       'Developed secure REST APIs with JWT authentication, input validation, and clear documentation',
-      'Designed normalized database schemas and optimized relational queries',
+      'Shipped 3 Android APKs (ExamIQ GK Quiz Studio AI Agent, I Like PDF, GK Quiz App) via Expo EAS',
       'Delivered 4 production commercial client websites with 100% uptime',
     ],
   },
@@ -56,99 +56,109 @@ const experiences = [
 
 export default function Experience() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const timelineRef = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 60%'],
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="experience" className="relative overflow-hidden bg-white px-4 py-24 sm:px-6 lg:px-8">
+    <section id="experience" className="relative overflow-hidden bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-12"
         >
-          <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold tracking-wider text-[#0229d5] uppercase">
-            <span className="h-2 w-2 rounded-[2px] bg-[#0229d5]" />
-            Professional Journey &amp; Milestones
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">
+            <Briefcase className="h-3.5 w-3.5" />
+            Work History &amp; Production Ownership
           </div>
-          <h2 className="mt-3 font-['Beausite_Classic',Arial,sans-serif] text-3xl font-medium tracking-tight text-[#1b1e24] sm:text-4xl lg:text-5xl [letter-spacing:-1.6px]">
-            Engineering experience with production accountability.
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            Engineering Experience.
           </h2>
-          <p className="mt-4 max-w-2xl font-['Beausite_Classic',Arial,sans-serif] text-base text-[#5b626f] sm:text-lg">
-            A proven record of designing, resolving concurrency bottlenecks, and deploying systems in live production environments.
+          <p className="mt-3 max-w-2xl text-base text-ink-secondary sm:text-lg">
+            Proven record of building low-latency backend services, resolving concurrency bottlenecks, and shipping
+            production software.
           </p>
         </motion.div>
 
-        <div className="space-y-8">
-          {experiences.map((exp, index) => (
+        <div ref={timelineRef} className="relative pl-0 md:pl-8">
+          {/* Scroll-linked vertical timeline bar on desktop */}
+          <div className="absolute left-0 top-2 bottom-2 hidden w-[2px] bg-slate-200 md:block">
             <motion.div
-              key={exp.title + exp.company}
-              initial={{ opacity: 0, y: 24 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.12 }}
-            >
-              <SpotlightCard className="p-7 sm:p-9">
-                <div className="mb-4 flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="font-['Beausite_Classic',Arial,sans-serif] text-2xl font-semibold text-[#1b1e24] [letter-spacing:-1px]">
-                        {exp.title}
-                      </h3>
-                      {exp.current && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0229d5]/30 bg-[#0229d5]/10 px-3 py-0.5 font-['JetBrains_Mono'] text-[11px] font-semibold text-[#0229d5]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#0229d5] animate-pulse" />
-                          CURRENT ROLE
-                        </span>
-                      )}
+              style={{ scaleY: lineScaleY }}
+              className="h-full w-full origin-top bg-brand"
+            />
+          </div>
+
+          <div className="space-y-6">
+            {experiences.map((exp, index) => (
+              <motion.div
+                key={exp.title + exp.company}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative"
+              >
+                {/* Timeline Node */}
+                <span
+                  className={`absolute -left-[37px] top-8 hidden h-3 w-3 rounded-full border-2 border-white shadow md:block ${
+                    exp.current ? 'bg-emerald-500 ring-4 ring-emerald-500/20' : 'bg-brand'
+                  }`}
+                />
+
+                <SpotlightCard className="p-6 sm:p-8">
+                  <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">{exp.title}</h3>
+                        {exp.current && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600" />
+                            CURRENT
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-1 text-base font-semibold text-ink-secondary">{exp.company}</div>
                     </div>
-                    <div className="mt-1 font-['Beausite_Classic',Arial,sans-serif] text-lg font-medium text-[#1b1e24]">
-                      {exp.company}
-                    </div>
+
+                    <span className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs font-semibold text-brand">
+                      <Calendar className="h-3.5 w-3.5" />
+                      {exp.period}
+                    </span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] px-3 py-1 font-['JetBrains_Mono'] text-xs font-semibold text-[#0229d5]">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {exp.period}
-                  </span>
-                </div>
+                  <p className="mb-5 text-sm leading-relaxed text-ink-secondary">{exp.description}</p>
 
-                {exp.description && (
-                  <p className="mb-5 text-sm leading-relaxed text-[#5b626f]">
-                    {exp.description}
-                  </p>
-                )}
+                  <ul className="mb-5 space-y-2.5">
+                    {exp.achievements.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <ul className="mb-6 space-y-2.5">
-                  {exp.achievements.map((achievement) => (
-                    <li key={achievement} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1b1e24]">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#0229d5]" />
-                      <span>{achievement}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {exp.tags && (
-                  <div className="flex flex-wrap gap-1.5 border-t border-[#e5e7eb] pt-4">
+                  <div className="flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
                     {exp.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-[#e5e7eb] bg-[#f8f9fa] px-2.5 py-1 font-['JetBrains_Mono'] text-xs text-[#1b1e24]"
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-ink"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                )}
-              </SpotlightCard>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-12 rounded-lg border border-dashed border-[#e5e7eb] bg-[#f8f9fa] px-6 py-5 text-center">
-          <p className="font-['JetBrains_Mono'] text-xs text-[#5b626f]">
-            <span className="font-semibold text-[#0229d5]">engineering standard:</span> fully comfortable stepping into existing legacy or greenfield codebases, diagnosing concurrency bottlenecks, and scaling backend services with zero downtime.
-          </p>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
