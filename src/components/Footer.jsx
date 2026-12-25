@@ -76,7 +76,8 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-ink-secondary">
               <li>
                 <a
-                  href="https://drive.google.com/file/d/1mYUUA8vQKMGI79utD4Dt0d2X4OVzW7Lm/view?usp=sharing"
+                  href="/resume.pdf"
+                  download="Ankit_Kumar_Gurjar_Resume.pdf"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-brand"

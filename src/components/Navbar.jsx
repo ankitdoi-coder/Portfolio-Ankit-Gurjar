@@ -118,7 +118,7 @@ export default function Navbar() {
             {/* Right Action Buttons */}
             <div className="hidden items-center gap-2.5 sm:flex">
               <a
-                href="https://drive.google.com/file/d/1mYUUA8vQKMGI79utD4Dt0d2X4OVzW7Lm/view?usp=sharing"
+                href="/resume.pdf"
                 target="_blank"
                 rel="noreferrer"
                 download="Ankit_Kumar_Gurjar_Resume.pdf"
@@ -184,7 +184,7 @@ export default function Navbar() {
 
                   <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-3">
                     <a
-                      href="https://drive.google.com/file/d/1mYUUA8vQKMGI79utD4Dt0d2X4OVzW7Lm/view?usp=sharing"
+                      href="/resume.pdf"
                       target="_blank"
                       rel="noreferrer"
                       download="Ankit_Kumar_Gurjar_Resume.pdf"
