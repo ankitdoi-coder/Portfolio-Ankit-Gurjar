@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion';
+import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import QuickStats from './components/QuickStats';
@@ -13,22 +14,24 @@ import FloatingContact from './components/FloatingContact';
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-ink selection:bg-brand selection:text-white">
-        <Navbar />
-        <main id="home" className="w-full max-w-full overflow-x-hidden">
-          <Hero />
-          <QuickStats />
-          <Projects />
-          <MobileApps />
-          <Freelance />
-          <Experience />
-          <Skills />
-          <Contact />
-        </main>
-        <Footer />
-        <FloatingContact />
-      </div>
-    </MotionConfig>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-ink selection:bg-brand selection:text-white">
+          <Navbar />
+          <main id="home" className="w-full max-w-full overflow-x-hidden">
+            <Hero />
+            <QuickStats />
+            <Projects />
+            <MobileApps />
+            <Freelance />
+            <Experience />
+            <Skills />
+            <Contact />
+          </main>
+          <Footer />
+          <FloatingContact />
+        </div>
+      </MotionConfig>
+    </LanguageProvider>
   );
 }

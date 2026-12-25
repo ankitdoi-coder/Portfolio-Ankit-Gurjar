@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Server, Database, ShieldCheck, Layout, Smartphone, Sparkles } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
+import { useLanguage } from '../context/LanguageContext';
 
 const skills = [
   {
@@ -82,6 +83,7 @@ const skills = [
 ];
 
 export default function Skills() {
+  const { tr } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
@@ -100,14 +102,16 @@ export default function Skills() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">
             <Server className="h-3.5 w-3.5" />
-            Technical Stack &amp; Capabilities
+            {tr('Technical Stack & Capabilities', 'टेक्निकल स्टैक और क्षमताएँ')}
           </div>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Core Engineering Stack.
+            {tr('Core Engineering Stack.', 'कोर इंजीनियरिंग स्टैक।')}
           </h2>
           <p className="mt-3 max-w-3xl text-base text-ink-secondary sm:text-lg">
-            Production-tested tools across Java backend microservices, relational &amp; in-memory data stores, reactive
-            web apps, and AI-powered mobile applications.
+            {tr(
+              'Production-tested tools across Java backend microservices, relational & in-memory data stores, reactive web apps, and AI-powered mobile applications.',
+              'Java बैकएंड माइक्रोसर्विसेज़, रिलेशनल और इन-मेमोरी डेटाबेस, रिएक्टिव वेब ऐप्स और AI-आधारित मोबाइल ऐप्स में आज़माए हुए टूल्स।'
+            )}
           </p>
         </motion.div>
 

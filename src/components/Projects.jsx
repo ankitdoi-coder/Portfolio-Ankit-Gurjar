@@ -47,6 +47,7 @@ import financeTransactionHistory from '../assets/screenshots/finance-tracker/tra
 import movieCatalogHomepage from '../assets/screenshots/movie-platform/catalog-homepage.png';
 import movieAdminContentPanel from '../assets/screenshots/movie-platform/admin-content-panel.png';
 import moviePlayerScreen from '../assets/screenshots/movie-platform/movie-player-screen.jpg';
+import { useLanguage } from '../context/LanguageContext';
 
 // Online Book Store
 import bookstoreHomepage from '../assets/screenshots/bookstore/homepage-catalog.png';
@@ -358,6 +359,7 @@ const healthcareProofModes = [
 ];
 
 export default function Projects() {
+  const { tr } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
   const [activeTab, setActiveTab] = useState('all');
@@ -382,14 +384,16 @@ export default function Projects() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">
             <GitCommit className="h-3.5 w-3.5" />
-            Verified Proof of Work · Backend &amp; Full-Stack
+            {tr('Verified Proof of Work · Backend & Full-Stack', 'सत्यापित प्रूफ़ ऑफ़ वर्क · बैकएंड और फुल-स्टैक')}
           </div>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Production Systems &amp; Architecture.
+            {tr('Production Systems & Architecture.', 'प्रोडक्शन सिस्टम्स और आर्किटेक्चर।')}
           </h2>
           <p className="mt-3 max-w-3xl text-base text-ink-secondary sm:text-lg">
-            Every system below includes real source repositories, live Swagger/console evidence, database tuning
-            metrics, and multi-role UI walkthroughs built end-to-end.
+            {tr(
+              'Every system below includes real source repositories, live Swagger/console evidence, database tuning metrics, and multi-role UI walkthroughs built end-to-end.',
+              'नीचे दिए गए प्रत्येक सिस्टम में असली सोर्स कोड रिपॉज़िटरी, लाइव Swagger/कंसोल प्रमाण, डेटाबेस ट्यूनिंग मेट्रिक्स और एंड-टू-एंड मल्टी-रोल UI शामिल है।'
+            )}
           </p>
 
           {/* Filter Tabs */}

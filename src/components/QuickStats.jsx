@@ -1,13 +1,7 @@
 // eslint-disable-next-line no-unused-vars
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-
-const stats = [
-  { value: 55, suffix: '%', label: 'Order Latency Reduced', detail: '1.9s → 0.85s over 20+ mainnet trades' },
-  { value: 374, suffix: '', label: 'Automated Tests Shipped', detail: '81–94% JaCoCo · GitHub Actions CI/CD' },
-  { value: 268, suffix: '/268', label: 'Live Stop-Loss Confirmed', detail: 'HikariCP pool timeouts cut 531 → 0' },
-  { value: 45, suffix: '+', label: 'Healthcare REST APIs', detail: '+ 3 Android APKs & 4 Client Sites' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 function AnimatedNumber({ value, suffix, isInView }) {
   const [displayValue, setDisplayValue] = useState(0);
@@ -39,8 +33,36 @@ function AnimatedNumber({ value, suffix, isInView }) {
 }
 
 export default function QuickStats() {
+  const { tr } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+
+  const stats = [
+    {
+      value: 55,
+      suffix: '%',
+      label: tr('Order Latency Reduced', 'ऑर्डर लेटेंसी में कमी'),
+      detail: tr('1.9s → 0.85s over 20+ mainnet trades', '20+ मेननेट ट्रेड्स पर 1.9s → 0.85s'),
+    },
+    {
+      value: 374,
+      suffix: '',
+      label: tr('Automated Tests Shipped', 'ऑटोमेटेड टेस्ट्स'),
+      detail: tr('81–94% JaCoCo · GitHub Actions CI/CD', '81–94% JaCoCo · GitHub Actions CI/CD'),
+    },
+    {
+      value: 268,
+      suffix: '/268',
+      label: tr('Live Stop-Loss Confirmed', 'लाइव स्टॉप-लॉस कन्फ़र्मेशन'),
+      detail: tr('HikariCP pool timeouts cut 531 → 0', 'HikariCP पूल टाइमआउट्स 531 → 0'),
+    },
+    {
+      value: 45,
+      suffix: '+',
+      label: tr('Healthcare REST APIs', 'हेल्थकेयर REST APIs'),
+      detail: tr('+ 3 Android APKs & 4 Client Sites', '+ 3 Android APKs और 4 क्लाइंट साइट्स'),
+    },
+  ];
 
   return (
     <section className="relative overflow-hidden border-y border-slate-200/80 bg-surface-subtle px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
@@ -51,7 +73,7 @@ export default function QuickStats() {
         >
           {stats.map((stat, index) => (
             <motion.div
-              key={stat.label}
+              key={stat.value + stat.suffix}
               initial={{ opacity: 0, y: 16 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}

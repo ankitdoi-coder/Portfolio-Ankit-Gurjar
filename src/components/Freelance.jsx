@@ -6,6 +6,7 @@ import khandelwalDental from '../assets/khandelwal-dental-clinic.png';
 import pizzaWorld from '../assets/pizzaworld.jpg';
 import kitchen21 from '../assets/theKitchen21.jpg';
 import deliciousYard from '../assets/thedeliciousyard.jpg';
+import { useLanguage } from '../context/LanguageContext';
 
 const caseStudies = [
   {
@@ -83,6 +84,7 @@ const caseStudies = [
 ];
 
 export default function Freelance() {
+  const { tr } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
@@ -102,14 +104,16 @@ export default function Freelance() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">
             <Globe className="h-3.5 w-3.5" />
-            Commercial Client Portfolio · 4 Live Websites
+            {tr('Commercial Client Portfolio · 4 Live Websites', 'क्लाइंट पोर्टफोलियो · 4 लाइव वेबसाइट्स')}
           </div>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Client Websites Shipped to Production.
+            {tr('Client Websites Shipped to Production.', 'प्रोडक्शन में लाइव क्लाइंट वेबसाइट्स।')}
           </h2>
           <p className="mt-3 max-w-3xl text-base text-ink-secondary sm:text-lg">
-            Fast, mobile-responsive commercial websites built for real businesses — turning local visitors into direct
-            WhatsApp bookings and walk-in customers.
+            {tr(
+              'Fast, mobile-responsive commercial websites built for real businesses — turning local visitors into direct WhatsApp bookings and walk-in customers.',
+              'असली बिज़नेस के लिए बनाई गई तेज़, मोबाइल-फ़्रेंडली वेबसाइट्स — जो विज़िटर्स को सीधे WhatsApp बुकिंग और कस्टमर में बदलती हैं।'
+            )}
           </p>
         </motion.div>
 
@@ -182,7 +186,7 @@ export default function Freelance() {
                   className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-brand"
                 >
                   <ExternalLink className="h-4 w-4" />
-                  Visit Live Website
+                  {tr('Visit Live Website', 'लाइव वेबसाइट देखें')}
                 </a>
               </div>
             </motion.div>
@@ -198,17 +202,23 @@ export default function Freelance() {
         >
           <div>
             <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
-              Need a high-converting website, backend API, or mobile app?
+              {tr(
+                'Need a high-converting website, backend API, or mobile app?',
+                'क्या आपको हाई-कन्वर्टिंग वेबसाइट, बैकएंड API या मोबाइल ऐप चाहिए?'
+              )}
             </h3>
             <p className="mt-1 text-sm text-ink-secondary">
-              Available for freelance builds, Spring Boot backends, and React Native mobile products.
+              {tr(
+                'Available for freelance builds, Spring Boot backends, and React Native mobile products.',
+                'फ़्रीलांस प्रोजेक्ट्स, Spring Boot बैकएंड और React Native मोबाइल ऐप्स के लिए उपलब्ध।'
+              )}
             </p>
           </div>
           <a
             href="#contact"
             className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-xl bg-brand px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
           >
-            Start a Project
+            {tr('Start a Project', 'प्रोजेक्ट शुरू करें')}
             <ArrowRight className="h-4 w-4" />
           </a>
         </motion.div>

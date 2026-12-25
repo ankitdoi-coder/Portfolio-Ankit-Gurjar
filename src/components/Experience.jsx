@@ -3,6 +3,7 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Briefcase, Calendar, CheckCircle2, GraduationCap, Award, ExternalLink } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
+import { useLanguage } from '../context/LanguageContext';
 
 const experiences = [
   {
@@ -55,6 +56,7 @@ const experiences = [
 ];
 
 export default function Experience() {
+  const { tr } = useLanguage();
   const ref = useRef(null);
   const timelineRef = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
@@ -77,14 +79,16 @@ export default function Experience() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">
             <Briefcase className="h-3.5 w-3.5" />
-            Work History &amp; Measured Impact
+            {tr('Work History & Measured Impact', 'कार्य अनुभव और वास्तविक परिणाम')}
           </div>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Engineering Experience.
+            {tr('Engineering Experience.', 'इंजीनियरिंग अनुभव।')}
           </h2>
           <p className="mt-3 max-w-2xl text-base text-ink-secondary sm:text-lg">
-            Production ownership across live crypto copy-trading, enterprise CA/GST portals, and client web &amp;
-            mobile deployments.
+            {tr(
+              'Production ownership across live crypto copy-trading, enterprise CA/GST portals, and client web & mobile deployments.',
+              'लाइव क्रिप्टो कॉपी-ट्रेडिंग, एंटरप्राइज़ CA/GST पोर्टल्स और क्लाइंट वेब व मोबाइल डिप्लॉयमेंट्स का प्रोडक्शन अनुभव।'
+            )}
           </p>
         </motion.div>
 
@@ -163,10 +167,10 @@ export default function Experience() {
           <SpotlightCard className="p-6">
             <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-brand">
               <GraduationCap className="h-4 w-4" />
-              Education
+              {tr('Education', 'शिक्षा')}
             </div>
             <h3 className="mt-2 font-display text-lg font-bold text-ink">
-              B.Tech in Computer Science &amp; Engineering
+              {tr('B.Tech in Computer Science & Engineering', 'B.Tech — कंप्यूटर साइंस एंड इंजीनियरिंग')}
             </h3>
             <p className="mt-1 text-sm text-ink-secondary">Dr. K.N. Modi University, Rajasthan</p>
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
@@ -180,7 +184,7 @@ export default function Experience() {
           <SpotlightCard className="p-6">
             <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-brand">
               <Award className="h-4 w-4" />
-              Certifications &amp; Coding Profiles
+              {tr('Certifications & Coding Profiles', 'सर्टिफिकेशन्स और कोडिंग प्रोफ़ाइल्स')}
             </div>
             <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink sm:text-sm">
               <li>• Core &amp; Advanced Java Bootcamp (Infosys Springboard)</li>

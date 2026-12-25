@@ -5,8 +5,10 @@ import { Mail, MapPin, Phone, Send, Loader2, CheckCircle2, MessageCircle, X } fr
 import emailjs from '@emailjs/browser';
 import confetti from 'canvas-confetti';
 import SpotlightCard from './SpotlightCard';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Contact() {
+  const { tr } = useLanguage();
   const ref = useRef(null);
   const formRef = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
@@ -113,13 +115,16 @@ export default function Contact() {
         >
           <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold tracking-wider text-[#0229d5] uppercase">
             <span className="h-2 w-2 rounded-[2px] bg-[#0229d5]" />
-            Connect &amp; Collaborate
+            {tr('Connect & Collaborate', 'संपर्क और सहयोग')}
           </div>
           <h2 className="mt-3 font-['Beausite_Classic',Arial,sans-serif] text-3xl font-medium tracking-tight text-[#1b1e24] sm:text-4xl lg:text-5xl [letter-spacing:-1.6px]">
-            Let’s Be in Touch
+            {tr('Let’s Be in Touch', 'आइए संपर्क में रहें')}
           </h2>
           <p className="mt-4 max-w-2xl font-['Beausite_Classic',Arial,sans-serif] text-base text-[#5b626f] sm:text-lg">
-            Ready to build scalable backend systems, fix concurrency bottlenecks, or engineer a high-converting website? Share your project details below.
+            {tr(
+              'Ready to build scalable backend systems, fix concurrency bottlenecks, or engineer a high-converting website? Share your project details below.',
+              'स्केलेबल बैकएंड सिस्टम्स बनाने, कॉनकरेंसी समस्याएँ हल करने या हाई-कन्वर्टिंग वेबसाइट बनवाने के लिए तैयार हैं? नीचे अपनी जानकारी साझा करें।'
+            )}
           </p>
         </motion.div>
 
@@ -215,10 +220,10 @@ export default function Contact() {
               className="rounded-lg border border-[#e5e7eb] bg-white p-6 sm:p-10 shadow-sm"
             >
               <h3 className="mb-2 font-['Beausite_Classic',Arial,sans-serif] text-2xl font-semibold text-[#1b1e24] [letter-spacing:-1px]">
-                Submit an Inquiry
+                {tr('Submit an Inquiry', 'संदेश भेजें')}
               </h3>
               <p className="mb-6 font-['Beausite_Classic',Arial,sans-serif] text-xs text-[#8f96a3]">
-                * indicates required field
+                {tr('* indicates required field', '* आवश्यक फ़ील्ड को दर्शाता है')}
               </p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

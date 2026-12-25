@@ -21,6 +21,7 @@ import {
 import SpotlightCard from './SpotlightCard';
 import iLikePdfIcon from '../assets/apps/i-like-pdf.jpg';
 import smartStudyPlusIcon from '../assets/apps/smart-study-plus.png';
+import { useLanguage } from '../context/LanguageContext';
 
 const PIPELINE_STEPS = [
   {
@@ -101,6 +102,7 @@ const COMPANION_APPS = [
 ];
 
 export default function MobileApps() {
+  const { tr } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
   const [activeStep, setActiveStep] = useState(PIPELINE_STEPS[0]);
@@ -145,14 +147,16 @@ export default function MobileApps() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/15 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-300">
             <Smartphone className="h-3.5 w-3.5" />
-            Shipped Android Applications &amp; AI Agents
+            {tr('Shipped Android Applications & AI Agents', 'लाइव Android ऐप्स और AI एजेंट्स')}
           </div>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Production Mobile Apps &amp; AI Automation.
+            {tr('Production Mobile Apps & AI Automation.', 'प्रोडक्शन मोबाइल ऐप्स और AI ऑटोमेशन।')}
           </h2>
           <p className="mt-3 max-w-3xl text-base text-slate-300 sm:text-lg">
-            End-to-end React Native &amp; Expo applications built, signed via EAS, and ready for direct Android APK
-            installation — led by my flagship secure server-based AI Quiz Video Agent.
+            {tr(
+              'End-to-end React Native & Expo applications built, signed via EAS, and ready for direct Android APK installation — led by my flagship secure server-based AI Quiz Video Agent.',
+              'React Native और Expo से बने एंड-टू-एंड मोबाइल ऐप्स, EAS से साइन्ड और सीधे Android APK इंस्टॉलेशन के लिए तैयार — मेरे प्रमुख सिक्योर सर्वर-बेस्ड AI क्विज़ वीडियो एजेंट के साथ।'
+            )}
           </p>
         </motion.div>
 
@@ -169,11 +173,11 @@ export default function MobileApps() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
                   <Sparkles className="h-3 w-3" />
-                  #1 Flagship AI Agent
+                  {tr('#1 Flagship AI Agent', '#1 प्रमुख AI एजेंट')}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  Pure Secure &amp; Server-Based
+                  {tr('Pure Secure & Server-Based', 'पूर्णतः सुरक्षित और सर्वर-आधारित')}
                 </span>
                 <span className="font-mono text-xs text-slate-400">Android App · v1.0.0</span>
               </div>
@@ -182,9 +186,10 @@ export default function MobileApps() {
                 GK Quiz Studio
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
-                An autonomous, server-backed AI Agent mobile studio that turns any competitive-exam topic into a
-                polished, fact-checked, voice-narrated 1080×1920 quiz video and publishes directly to YouTube Shorts,
-                Facebook Reels, and Instagram Reels.
+                {tr(
+                  'An autonomous, server-backed AI Agent mobile studio that turns any competitive-exam topic into a polished, fact-checked, voice-narrated 1080×1920 quiz video and publishes directly to YouTube Shorts, Facebook Reels, and Instagram Reels.',
+                  'एक ऑटोमेटेड, सर्वर-आधारित AI एजेंट मोबाइल स्टूडियो जो किसी भी प्रतियोगी परीक्षा के विषय को फ़ैक्ट-चेक्ड, वॉइस-नैरेटेड 1080×1920 क्विज़ वीडियो में बदलकर सीधे YouTube Shorts, Facebook Reels और Instagram Reels पर पब्लिश करता है।'
+                )}
               </p>
 
               {/* Key Engineering Proof Grid */}
@@ -250,10 +255,10 @@ export default function MobileApps() {
                 <div>
                   <div className="flex items-center gap-2 text-sm font-semibold text-white">
                     <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    Direct Android APK Ready (EAS Build)
+                    {tr('Direct Android APK Ready (EAS Build)', 'डायरेक्ट Android APK डाउनलोड के लिए तैयार')}
                   </div>
                   <p className="mt-0.5 font-mono text-[11px] text-slate-300">
-                    Tap to download &amp; install directly on any Android device
+                    {tr('Tap to download & install directly on any Android device', 'किसी भी Android फ़ोन में डाउनलोड और इंस्टॉल करने के लिए टैप करें')}
                   </p>
                 </div>
 
@@ -266,7 +271,7 @@ export default function MobileApps() {
                     className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-600 sm:flex-initial"
                   >
                     <Download className="h-4 w-4" />
-                    Download APK
+                    {tr('Download APK', 'APK डाउनलोड करें')}
                   </a>
 
                   <button
@@ -277,12 +282,12 @@ export default function MobileApps() {
                     {copiedUrl === studioApkUrl ? (
                       <>
                         <Check className="h-4 w-4 text-emerald-400" />
-                        <span className="text-emerald-400">Copied</span>
+                        <span className="text-emerald-400">{tr('Copied', 'कॉपी हुआ')}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-4 w-4" />
-                        <span>Copy Link</span>
+                        <span>{tr('Copy Link', 'लिंक कॉपी करें')}</span>
                       </>
                     )}
                   </button>
@@ -438,7 +443,7 @@ export default function MobileApps() {
                     className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-400 hover:text-white"
                   >
                     <Download className="h-4 w-4" />
-                    Download APK
+                    {tr('Download APK', 'APK डाउनलोड करें')}
                   </a>
                   <button
                     onClick={() => handleCopyApk(app.apkUrl)}
@@ -447,12 +452,12 @@ export default function MobileApps() {
                     {copiedUrl === app.apkUrl ? (
                       <>
                         <Check className="h-3.5 w-3.5 text-emerald-400" />
-                        <span className="text-emerald-400">Copied</span>
+                        <span className="text-emerald-400">{tr('Copied', 'कॉपी हुआ')}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-3.5 w-3.5" />
-                        <span>Copy</span>
+                        <span>{tr('Copy', 'कॉपी')}</span>
                       </>
                     )}
                   </button>

@@ -2,6 +2,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { MessageCircle, Phone, Mail, ArrowUp } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const actions = [
   {
@@ -22,6 +23,7 @@ const actions = [
 ];
 
 export default function FloatingContact() {
+  const { tr } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
 
@@ -77,7 +79,7 @@ export default function FloatingContact() {
                 className="group relative flex items-center gap-3"
               >
                 <span className="hidden whitespace-nowrap rounded-md border border-[#e5e7eb] bg-white px-3 py-1 font-['JetBrains_Mono'] text-xs font-semibold text-[#1b1e24] shadow-md sm:block">
-                  {action.label}
+                  {action.label === 'Call Direct' ? tr('Call Direct', 'सीधा कॉल करें') : action.label === 'Email' ? tr('Email', 'ईमेल') : action.label}
                 </span>
                 <div className="rounded-lg border border-[#e5e7eb] bg-white p-3 text-[#1b1e24] shadow-md transition-colors group-hover:border-[#0229d5] group-hover:text-[#0229d5]">
                   <action.icon className="h-4.5 w-4.5" />

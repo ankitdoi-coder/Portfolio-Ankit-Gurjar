@@ -16,6 +16,7 @@ import {
   Cpu,
 } from 'lucide-react';
 import pfp from '../assets/pfp.png';
+import { useLanguage } from '../context/LanguageContext';
 
 const STACK = [
   'Java 17',
@@ -80,6 +81,7 @@ const fadeUp = (delay = 0) => ({
 });
 
 export default function Hero() {
+  const { tr } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [activeConsole, setActiveConsole] = useState('trading');
 
@@ -133,7 +135,7 @@ export default function Hero() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
                 </span>
-                Backend Engineer @ Navrasa IT Solutions
+                {tr('Backend Engineer @ Navrasa IT Solutions', 'बैकएंड इंजीनियर @ Navrasa IT Solutions')}
               </span>
             </motion.div>
 
@@ -141,10 +143,10 @@ export default function Hero() {
               {...fadeUp(0.08)}
               className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
             >
-              Java &amp; Spring Boot{' '}
-              <span className="text-brand">Backend Engineer.</span>
+              {tr('Java & Spring Boot', 'Java और Spring Boot')}{' '}
+              <span className="text-brand">{tr('Backend Engineer.', 'बैकएंड इंजीनियर।')}</span>
               <span className="mt-1 block text-2xl font-semibold text-ink-secondary sm:text-3xl lg:text-[2.15rem]">
-                Full-Stack Systems &amp; AI Mobile Products.
+                {tr('Full-Stack Systems & AI Mobile Products.', 'फुल-स्टैक सिस्टम्स और AI मोबाइल प्रोडक्ट्स।')}
               </span>
             </motion.h1>
 
@@ -152,10 +154,20 @@ export default function Hero() {
               {...fadeUp(0.16)}
               className="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-[17px]"
             >
-              I architect high-throughput <strong className="font-semibold text-ink">Spring Boot 3 microservices</strong>,{' '}
-              <strong className="font-semibold text-ink">real-time STOMP WebSocket</strong> trading feeds, and{' '}
-              <strong className="font-semibold text-ink">production React &amp; Android apps</strong>. Proven track
-              record with 420+ sole-architect commits, 45+ live REST APIs, and 3 shipped Android APKs.
+              {tr(
+                <>
+                  I architect high-throughput <strong className="font-semibold text-ink">Spring Boot 3 microservices</strong>,{' '}
+                  <strong className="font-semibold text-ink">real-time STOMP WebSocket</strong> trading feeds, and{' '}
+                  <strong className="font-semibold text-ink">production React &amp; Android apps</strong>. Proven track
+                  record with 420+ sole-architect commits, 45+ live REST APIs, and 3 shipped Android APKs.
+                </>,
+                <>
+                  मैं हाई-थ्रूपुट <strong className="font-semibold text-ink">Spring Boot 3 माइक्रोसर्विसेज़</strong>,{' '}
+                  <strong className="font-semibold text-ink">रियल-टाइम STOMP WebSocket</strong> ट्रेडिंग फ़ीड्स और{' '}
+                  <strong className="font-semibold text-ink">प्रोडक्शन React व Android ऐप्स</strong> आर्किटेक्ट करता हूँ।
+                  सोल आर्किटेक्ट के रूप में 420+ कमिट्स, 45+ लाइव REST APIs और 3 शिप्ड Android APKs का प्रमाणित ट्रैक रिकॉर्ड।
+                </>
+              )}
             </motion.p>
 
             {/* Core Engineering Stack Pills */}
@@ -177,7 +189,7 @@ export default function Hero() {
                 href="#projects"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:shadow-card-hover"
               >
-                Explore Proof of Work
+                {tr('Explore Proof of Work', 'प्रूफ़ ऑफ़ वर्क देखें')}
                 <ArrowRight className="h-4 w-4" />
               </a>
 
@@ -186,7 +198,7 @@ export default function Hero() {
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-brand/25 bg-brand/[0.06] px-5 py-3 text-sm font-semibold text-brand transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-white"
               >
                 <Smartphone className="h-4 w-4" />
-                Mobile Apps &amp; APKs
+                {tr('Mobile Apps & APKs', 'मोबाइल ऐप्स और APKs')}
               </a>
 
               <a
@@ -197,14 +209,14 @@ export default function Hero() {
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-ink shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300"
               >
                 <Download className="h-4 w-4" />
-                Resume
+                {tr('Resume', 'रिज़्यूमे')}
               </a>
             </motion.div>
 
             {/* Direct Recruiter Links */}
             <motion.div {...fadeUp(0.4)} className="mt-7 flex flex-wrap items-center gap-2.5">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                Profiles:
+                {tr('Profiles:', 'प्रोफ़ाइल्स:')}
               </span>
               {[
                 { icon: Github, href: 'https://github.com/ankitdoi-coder', label: 'GitHub', text: 'GitHub' },
@@ -331,7 +343,7 @@ export default function Hero() {
               <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
                 <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
                   <Activity className="h-3 w-3 text-brand" />
-                  Latency Cut
+                  {tr('Latency Cut', 'लेटेंसी कट')}
                 </div>
                 <div className="mt-1 font-display text-lg font-bold text-ink tabular-nums sm:text-xl">-55%</div>
                 <div className="font-mono text-[10px] text-ink-muted">1.9s → 0.85s</div>
@@ -339,7 +351,7 @@ export default function Hero() {
               <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
                 <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
                   <Cpu className="h-3 w-3 text-brand" />
-                  Tests &amp; CI
+                  {tr('Tests & CI', 'टेस्ट्स और CI')}
                 </div>
                 <div className="mt-1 font-display text-lg font-bold text-ink tabular-nums sm:text-xl">374</div>
                 <div className="font-mono text-[10px] text-ink-muted">81-94% JaCoCo</div>
@@ -347,7 +359,7 @@ export default function Hero() {
               <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
                 <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-ink-muted">
                   <ShieldCheck className="h-3 w-3 text-emerald-600" />
-                  Shipped
+                  {tr('Shipped', 'लाइव प्रोडक्ट्स')}
                 </div>
                 <div className="mt-1 font-display text-lg font-bold text-brand tabular-nums sm:text-xl">45+ APIs</div>
                 <div className="font-mono text-[10px] text-ink-muted">+ 3 Android APKs</div>
@@ -363,7 +375,7 @@ export default function Hero() {
         >
           <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-ink-muted">
-              Production Experience &amp; Client Deployments
+              {tr('Production Experience & Client Deployments', 'प्रोडक्शन अनुभव और क्लाइंट डिप्लॉयमेंट्स')}
             </span>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5 text-sm font-semibold text-ink-secondary">
               {[
