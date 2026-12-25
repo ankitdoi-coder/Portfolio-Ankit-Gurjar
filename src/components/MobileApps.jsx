@@ -19,6 +19,8 @@ import {
   Youtube,
 } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
+import iLikePdfIcon from '../assets/apps/i-like-pdf.jpg';
+import smartStudyPlusIcon from '../assets/apps/smart-study-plus.png';
 
 const PIPELINE_STEPS = [
   {
@@ -70,6 +72,7 @@ const COMPANION_APPS = [
     name: 'I Like PDF — Image Extractor',
     badge: 'UTILITY APP · ANDROID APK',
     icon: FileImage,
+    image: iLikePdfIcon,
     tagline: 'Extract high-resolution embedded images directly from any PDF document on Android.',
     highlights: [
       'Parses multi-page PDF documents and isolates embedded raster images cleanly',
@@ -81,10 +84,11 @@ const COMPANION_APPS = [
     filename: 'I-Like-PDF-Extractor.apk',
   },
   {
-    name: 'GK Quiz App — Exam Practice',
+    name: 'Smart Study Plus — GK Quiz App',
     badge: 'EDTECH APP · ANDROID APK',
     icon: HelpCircle,
-    tagline: 'Interactive mobile quiz companion engineered for fast competitive exam preparation.',
+    image: smartStudyPlusIcon,
+    tagline: 'Interactive mobile quiz companion ("Learn Smart, Score More") engineered for competitive exam prep.',
     highlights: [
       'Timed MCQ practice sessions with instant answer verification & score tracking',
       'Lightweight, responsive mobile UX built for zero-lag daily revision',
@@ -92,7 +96,7 @@ const COMPANION_APPS = [
     ],
     tech: ['React Native', 'Expo', 'TypeScript', 'EAS Build'],
     apkUrl: 'https://expo.dev/artifacts/eas/ta64nL0vJ34PHW_znib2Ef0VTEOefI_P_R8otiE1iSU.apk',
-    filename: 'GK-Quiz-App.apk',
+    filename: 'Smart-Study-Plus.apk',
   },
 ];
 
@@ -378,10 +382,21 @@ export default function MobileApps() {
             >
               <SpotlightCard dark className="flex h-full flex-col p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-white/5 text-blue-400">
-                      <app.icon className="h-5 w-5" />
-                    </div>
+                  <div className="flex items-center gap-3.5">
+                    {app.image ? (
+                      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-white shadow-md">
+                        <img
+                          src={app.image}
+                          alt={`${app.name} icon`}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-white/15 bg-white/5 text-blue-400">
+                        <app.icon className="h-6 w-6" />
+                      </div>
+                    )}
                     <div>
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-400">
                         {app.badge}

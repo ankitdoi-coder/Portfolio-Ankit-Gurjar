@@ -48,7 +48,7 @@ const experiences = [
     description:
       'End-to-end software engineering, mobile app development, and commercial website delivery for clients.',
     achievements: [
-      'Shipped 3 Android APKs via Expo EAS (GK Quiz Studio AI Agent, I Like PDF Extractor, GK Quiz App)',
+      'Shipped 3 Android APKs via Expo EAS (GK Quiz Studio AI Agent, I Like PDF Extractor, Smart Study Plus)',
       'Delivered 4 live commercial client websites (The Delicious Yard, Khandelwal Dental Clinic, Pizza World, The Kitchen 21) with 100% uptime',
     ],
   },
